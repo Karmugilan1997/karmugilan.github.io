@@ -1,27 +1,29 @@
-# ================================================================
-# 🎓 _data/education.yml
-# ================================================================
+# Academic qualifications and research appointments
 
-- year: "Aug 2021 — Present"
-  role: "Doctor of Philosophy (PhD) — Structural Engineering"
-  place: "Indian Institute of Technology Hyderabad (IIT Hyderabad), India"
-  cgpa: "9.60 / 10"
+- year: "September 2026 — Present"
+  role: "Institute Postdoctoral Fellow (IPDF)"
+  place: "Department of Civil Engineering, Indian Institute of Technology Hyderabad, India"
   current: true
   points:
-    - "Thesis: Behaviour of Cold-Formed Steel Lateral Load-Resisting Systems under In-Plane Shear Loading"
-    - "Supervisor: Prof. Mahendrakumar Madhavan, Dept. of Civil Engineering"
-    - "Large-scale quasi-static cyclic experiments on plywood-sheathed CFS shear wall systems"
-    - "Full-field strain measurement using 3D Digital Image Correlation (DIC)"
-    - "Nonlinear FEM modelling and validation using Abaqus"
-    - "3 Q1 journal papers + 1 international conference paper"
+    - "Research on the behavior and seismic performance of steel structures."
+
+- year: "August 2021 — July 2026"
+  role: "Doctor of Philosophy (PhD) — Structural Engineering"
+  place: "Department of Civil Engineering, Indian Institute of Technology Hyderabad, India"
+  cgpa: "9.60 / 10"
+  current: false
+  points:
+    - "Thesis: Behaviour of Cold-Formed Steel Lateral Load-Resisting Systems under In-Plane Shear Loading."
+    - "Experimental investigations of steel-sheathed, plywood-sheathed, corrugated-steel, and braced CFS wall systems under monotonic and cyclic loading."
+    - "Nonlinear finite-element modeling, 3D digital image correlation, and seismic performance assessment."
 
 - year: "2019 — 2021"
   role: "Master of Engineering (M.E.) — Structural Engineering"
-  place: "ACGCET, Karaikudi, Tamil Nadu (Anna University), India"
+  place: "Alagappa Chettiar Government College of Engineering and Technology, Karaikudi (Anna University), India"
   cgpa: "9.70 / 10"
   current: false
   points:
-    - "First Class with Distinction"
+    - "First Class with Distinction."
 
 - year: "2015 — 2019"
   role: "Bachelor of Engineering (B.E.) — Civil Engineering"
@@ -29,4 +31,4 @@
   cgpa: "8.44 / 10"
   current: false
   points:
-    - "First Class"
+    - "First Class."
