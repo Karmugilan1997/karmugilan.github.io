@@ -4,8 +4,8 @@
 # ================================================================
 
 title: "Karmugilan Panchamoorthy"
-tagline: "Structural Engineering · Cold-Formed Steel · Experimental Mechanics"
-description: "Institute Postdoctoral Fellow | Structural Engineering | IIT Hyderabad"
+tagline: "Seismic Engineering · Structural Steel · Experimental & Computational Mechanics"
+description: "Institute Postdoctoral Fellow at IIT Hyderabad | Seismic Behaviour and Performance of Steel Structures"
 url: "https://karmugilan1997.github.io"
 baseurl: ""
 
@@ -13,7 +13,7 @@ author:
   name: "Karmugilan Panchamoorthy"
   initials: "KP"
   photo: "images/Profile_Kar_sideview.png"
-  role: "Institute Postdoctoral Fellow (IPDF) – Structural Engineering"
+  role: "Institute Postdoctoral Fellow (IPDF) · Seismic Engineering and Structural Steel"
   department: "Department of Civil Engineering"
   institution: "Indian Institute of Technology Hyderabad"
   location: "IIT Hyderabad, India – 502284"
@@ -28,10 +28,17 @@ author:
   googlescholar: "https://scholar.google.com/citations?user=X2T3ayQAAAAJ&hl=en"
   github: "https://github.com/Karmugilan1997"
   researchgate: "https://www.researchgate.net/profile/Karmugilan-Panchamoorthy"
-  bio: "Institute Postdoctoral Fellow in the Department of Civil Engineering at IIT Hyderabad. My research focuses on the structural and seismic performance of cold-formed steel (CFS) systems, particularly shear walls and lateral load-resisting systems. My work combines full-scale experimental investigations, nonlinear finite-element modelling, and 3D digital image correlation to understand strength, stiffness, ductility, energy dissipation, and failure mechanisms."
+  bio: "Institute Postdoctoral Fellow in the Department of Civil Engineering at the Indian Institute of Technology Hyderabad. My research focuses on the seismic behaviour and performance of steel structures, with interests spanning cold-formed and conventional steel systems, lateral load-resisting mechanisms, structural stability, connections, and energy-dissipating systems. My research approach integrates experimental investigations, nonlinear finite-element modelling, and full-field measurement techniques to examine strength, stiffness, ductility, cyclic deterioration, energy dissipation, and failure mechanisms. Building on my experimental work on cold-formed steel shear walls and bracing systems, I aim to contribute to the development of mechanics-based assessment methods and improved seismic design approaches for steel structures."
 
 cv_file: "files/Karmugilan_CV.pdf"
 
+stats:
+  - number: "3"
+    label: "Journal Papers"
+  - number: "1"
+    label: "Conference Paper"
+  - number: "4+"
+    label: "Years of Research"
 
 markdown: kramdown
 theme: minima
