@@ -1,3 +1,37 @@
+# Research areas
+# Current research experience is distinguished from developing research directions.
+
+- icon: "🌐"
+  title: "Seismic Behaviour of Steel Structures"
+  desc: "Understanding the response of steel structural systems under monotonic, cyclic, and earthquake-induced loading, with emphasis on strength, stiffness, ductility, cyclic deterioration, energy dissipation, and failure mechanisms."
+
+- icon: "🏗️"
+  title: "Steel Lateral Load-Resisting Systems"
+  desc: "Experimental and analytical investigation of steel shear walls and braced systems, including cold-formed steel wall configurations, sheathing systems, and alternative bracing arrangements."
+
+- icon: "🔩"
+  title: "Steel Connections and Fastener Behaviour"
+  desc: "Investigating connection strength, bearing and tearing behaviour, load transfer, and cyclic response, with particular experience in screw-fastened cold-formed steel connections and an interest in broader structural steel connection behaviour."
+
+- icon: "⚖️"
+  title: "Structural Stability and Failure Mechanisms"
+  desc: "Examining member- and system-level response, buckling behaviour, deformation patterns, and governing failure mechanisms to understand the relationship between component behaviour and overall structural performance."
+
+- icon: "🧪"
+  title: "Experimental Structural Mechanics"
+  desc: "Planning and conducting component- and full-scale structural tests under monotonic and cyclic loading, supported by instrumentation and 3D digital image correlation for full-field deformation and strain measurement."
+
+- icon: "💻"
+  title: "Nonlinear Modelling and Mechanics-Based Assessment"
+  desc: "Developing and validating finite-element and analytical models to interpret structural response, investigate material and geometric nonlinearities, and support mechanics-based evaluation and design."
+
+- icon: "📈"
+  title: "Seismic Performance Assessment and Design"
+  desc: "Evaluating structural performance through response parameters, hysteretic behaviour, damage measures, fragility assessment, and comparison with relevant design provisions, with an emphasis on improving seismic assessment and design approaches."
+
+- icon: "🔭"
+  title: "Developing Research Directions"
+  desc: "Expanding research towards conventional structural steel systems, advanced seismic-resistant and low-damage solutions, and energy-dissipating components, integrating experimental evidence with computational and performance-based assessment."
 # ================================================================
 # 🔬 _data/research.yml
 # ================================================================
