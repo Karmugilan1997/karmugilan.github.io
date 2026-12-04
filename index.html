@@ -390,6 +390,98 @@ layout: null
       .hero-name{font-size:clamp(2rem,9vw,2.8rem);}
       .topbar{padding:0 1rem;}
     }
+  
+    /* ── HOMEPAGE ALIGNMENT REFINEMENT ── */
+    @media (min-width: 961px) {
+      #panel-home {
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(1.5rem, 3vw, 3rem);
+        padding: 5.2rem clamp(2.5rem, 4vw, 4.5rem) 2.5rem clamp(2.5rem, 5.5vw, 5.5rem);
+      }
+      #panel-home .home-left {
+        flex: 1 1 auto;
+        max-width: 820px;
+        padding: 1.5rem 0;
+        overflow: visible;
+      }
+      #panel-home .hero-name {
+        font-size: clamp(2.8rem, 3.65vw, 4.15rem);
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+        margin-bottom: 0.75rem;
+      }
+      #panel-home .hero-role {
+        font-size: clamp(1.08rem, 1.35vw, 1.3rem);
+        margin-bottom: 0.35rem;
+      }
+      #panel-home .hero-dept {
+        margin-bottom: 1.35rem;
+        font-size: 0.88rem;
+      }
+      #panel-home .rule {
+        margin-bottom: 1rem;
+      }
+      #panel-home .hero-bio {
+        max-width: 630px;
+        font-size: 0.96rem;
+        line-height: 1.85;
+        margin-bottom: 1.65rem;
+      }
+      #panel-home .home-right {
+        flex: 0 0 310px;
+        width: 310px;
+        padding: 0;
+        justify-content: center;
+      }
+      #panel-home .profile-card {
+        width: 290px;
+        max-height: calc(100vh - 100px);
+      }
+      #panel-home .card-avatar {
+        width: 166px;
+        height: 166px;
+      }
+    }
+
+    @media (min-width: 961px) and (max-width: 1150px) {
+      #panel-home {
+        gap: 1.5rem;
+        padding-left: 2.5rem;
+        padding-right: 2rem;
+      }
+      #panel-home .hero-name {
+        font-size: clamp(2.55rem, 3.5vw, 3.2rem);
+      }
+      #panel-home .home-right {
+        flex-basis: 280px;
+        width: 280px;
+      }
+      #panel-home .profile-card {
+        width: 270px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      #panel-home .home-left {
+        max-width: 760px;
+        padding: 2rem 1.5rem 1.5rem;
+      }
+      #panel-home .hero-name {
+        white-space: normal;
+        line-height: 1.02;
+        font-size: clamp(2.35rem, 6.5vw, 3.5rem);
+      }
+      #panel-home .hero-bio {
+        max-width: 680px;
+        line-height: 1.8;
+      }
+      #panel-home .home-right {
+        padding: 0 1.5rem 2.5rem;
+      }
+    }
+
   </style>
 </head>
 <body>
