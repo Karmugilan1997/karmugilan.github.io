@@ -1,12 +1,16 @@
-# _data/awards.yml - Awards, Fellowships and Achievements
+# Awards, fellowships and distinctions — reverse chronological order
 
-- year: "2021 - Present"
-  title: "Research Fellowship"
-  body: "Ministry of Education / MHRD, Govt. of India"
-  desc: "Full-time doctoral research fellowship for PhD at IIT Hyderabad."
+- title: "Commendation Award — Student Academic Research"
+  year: "2026"
+  body: "IStructE Structural India Awards"
+  desc: "Recognition for research in structural engineering."
 
-# To add an award, copy the block below and fill in your details:
-# - year: "2025"
-#   title: "Best Paper Award"
-#   body: "Conference or Institution name"
-#   desc: "Brief description of the award."
+- title: "Best Paper Award"
+  year: "2026"
+  body: "STESSA 2026, IIT Delhi"
+  desc: "Recognition for an outstanding conference paper."
+
+- title: "Institute Post-Doctoral Fellow"
+  year: "September 2026"
+  body: "Indian Institute of Technology Hyderabad."
+  desc: "IPDF"
