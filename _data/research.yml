@@ -1,61 +1,25 @@
-# Research areas
-# Current research experience is distinguished from developing research directions.
+# Research themes
 
 - icon: "🌐"
   title: "Seismic Behaviour of Steel Structures"
-  desc: "Understanding the response of steel structural systems under monotonic, cyclic, and earthquake-induced loading, with emphasis on strength, stiffness, ductility, cyclic deterioration, energy dissipation, and failure mechanisms."
+  desc: "Cyclic response, ductility, degradation, energy dissipation, and failure under seismic loading."
 
 - icon: "🏗️"
-  title: "Steel Lateral Load-Resisting Systems"
-  desc: "Experimental and analytical investigation of steel shear walls and braced systems, including cold-formed steel wall configurations, sheathing systems, and alternative bracing arrangements."
+  title: "Steel Structural Systems"
+  desc: "Shear walls, bracing systems, and lateral load-resisting mechanisms in steel structures."
 
 - icon: "🔩"
-  title: "Steel Connections and Fastener Behaviour"
-  desc: "Investigating connection strength, bearing and tearing behaviour, load transfer, and cyclic response, with particular experience in screw-fastened cold-formed steel connections and an interest in broader structural steel connection behaviour."
+  title: "Steel Connections"
+  desc: "Connection strength, load transfer, fastener behaviour, and cyclic performance."
 
 - icon: "⚖️"
-  title: "Structural Stability and Failure Mechanisms"
-  desc: "Examining member- and system-level response, buckling behaviour, deformation patterns, and governing failure mechanisms to understand the relationship between component behaviour and overall structural performance."
+  title: "Stability and Failure"
+  desc: "Buckling, deformation patterns, and member- and system-level failure mechanisms."
 
 - icon: "🧪"
   title: "Experimental Structural Mechanics"
-  desc: "Planning and conducting component- and full-scale structural tests under monotonic and cyclic loading, supported by instrumentation and 3D digital image correlation for full-field deformation and strain measurement."
+  desc: "Component- and full-scale testing, cyclic protocols, instrumentation, and 3D digital image correlation."
 
 - icon: "💻"
-  title: "Nonlinear Modelling and Mechanics-Based Assessment"
-  desc: "Developing and validating finite-element and analytical models to interpret structural response, investigate material and geometric nonlinearities, and support mechanics-based evaluation and design."
-
-- icon: "📈"
-  title: "Seismic Performance Assessment and Design"
-  desc: "Evaluating structural performance through response parameters, hysteretic behaviour, damage measures, fragility assessment, and comparison with relevant design provisions, with an emphasis on improving seismic assessment and design approaches."
-
-- icon: "🔭"
-  title: "Developing Research Directions"
-  desc: "Expanding research towards conventional structural steel systems, advanced seismic-resistant and low-damage solutions, and energy-dissipating components, integrating experimental evidence with computational and performance-based assessment."
-# ================================================================
-# 🔬 _data/research.yml
-# ================================================================
-
-- icon: "🏗️"
-  title: "Steel Structures & Connections"
-  desc: "Behaviour and design of steel structural members, connections, and systems under static and cyclic loading."
-
-- icon: "🌀"
-  title: "CFS Shear Wall Systems"
-  desc: "Cold-formed steel shear walls under seismic and cyclic in-plane loading — from screw connections to full-scale wall performance."
-
-- icon: "⚙️"
-  title: "Nonlinear FEM — Abaqus"
-  desc: "Nonlinear FEM simulations including material and geometric nonlinearity, mesh sensitivity analysis, and model validation."
-
-- icon: "📷"
-  title: "3D Digital Image Correlation"
-  desc: "Full-field strain and deformation measurement using 3D-DIC, enabling failure mechanism identification beyond conventional instrumentation."
-
-- icon: "🔗"
-  title: "Experimental–Numerical Integration"
-  desc: "Integrating experimental and numerical datasets for comprehensive evaluation of shear strength, ductility, and energy dissipation."
-
-- icon: "♻️"
-  title: "Sustainable Structural Systems"
-  desc: "Seismically resilient steel structural systems and sustainable construction practices using cold-formed steel."
+  title: "Computational and Seismic Assessment"
+  desc: "Nonlinear finite-element modelling, mechanics-based analysis, and performance-oriented seismic assessment."
