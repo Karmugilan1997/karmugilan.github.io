@@ -48,8 +48,8 @@ journals:
 
 conferences:
 
-  - year: "2025"
-    badge: "SDSS 2025"
+  - year: "2026"
+    badge: "Eurosteel 2026"
     venue: "Eurosteel 2026 ‐ the 11th European Scientific Conference on Steel and Composite Structures 2026"
     title: "Shear Behaviour of Screw Fasteners in Cold-Formed Steel Stud-to-Sheathing Connections"
     authors: "<strong>Panchamoorthy, K.</strong> and Madhavan, M."
@@ -57,8 +57,8 @@ conferences:
     doi_url: "https://doi.org/10.1002/cepa.70631"
     doi_label: "10.1002/cepa.70631"
     
-    - year: "2025"
-    badge: "SDSS 2025"
+    - year: "2026"
+    badge: "Eurosteel 2026"
     venue: "Eurosteel 2026 ‐ the 11th European Scientific Conference on Steel and Composite Structures 2026"
     title: "Failure Mechanisms and Shear Capacity of Cold-Formed Steel Shear Walls with Plywood Sheathing under Cyclic Loading"
     authors: "<strong>Panchamoorthy, K.</strong> and Madhavan, M."
