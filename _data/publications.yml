@@ -47,6 +47,34 @@ journals:
     doi_label: "10.1061/JSENDH.STENG-14106"
 
 conferences:
+
+  - year: "2025"
+    badge: "SDSS 2025"
+    venue: "Eurosteel 2026 ‐ the 11th European Scientific Conference on Steel and Composite Structures 2026"
+    title: "Shear Behaviour of Screw Fasteners in Cold-Formed Steel Stud-to-Sheathing Connections"
+    authors: "<strong>Panchamoorthy, K.</strong> and Madhavan, M."
+    details: ""
+    doi_url: "https://doi.org/10.1002/cepa.70631"
+    doi_label: "10.1002/cepa.70631"
+    
+    - year: "2025"
+    badge: "SDSS 2025"
+    venue: "Eurosteel 2026 ‐ the 11th European Scientific Conference on Steel and Composite Structures 2026"
+    title: "Failure Mechanisms and Shear Capacity of Cold-Formed Steel Shear Walls with Plywood Sheathing under Cyclic Loading"
+    authors: "<strong>Panchamoorthy, K.</strong> and Madhavan, M."
+    details: ""
+    doi_url: "https://doi.org/10.1002/cepa.70478"
+    doi_label: "10.1002/cepa.70478"
+    
+  - year: "2026"
+    badge: "STESSA 2026"
+    venue: "12th International Conference on Behaviour of Steel Structures in Seismic Areas"
+    title: "Comparative Assessment of Screw Fasteners in Cold-Formed Steel Stud-to-Sheathing Connections Under Cyclic Loading"
+    authors: "<strong>Panchamoorthy, K.</strong> and Madhavan, M."
+    details: "Accepted for publication"
+    doi_url: ""
+    doi_label: ""
+  
   - year: "2025"
     badge: "SDSS 2025"
     venue: "International Colloquium on Stability and Ductility of Steel Structures"
