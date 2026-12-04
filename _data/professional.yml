@@ -9,8 +9,13 @@ reviewing:
 
 memberships:
   - body: "American Society of Civil Engineers (ASCE)"
+    level: "Member"
+    since: "2026"
+    
+memberships:
+  - body: "American Society of Civil Engineers (ASCE)"
     level: "Student Member"
-    since: "2022"
+    since: "2021-2025"
 
 # To add a membership:
 # - body: "Institution of Structural Engineers (IStructE)"
