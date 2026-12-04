@@ -153,7 +153,7 @@ layout: null
     .profile-card{width:300px;background:var(--navy);box-shadow:0 12px 48px rgba(12,28,54,0.25);overflow:hidden;max-height:calc(100vh - 80px);display:flex;flex-direction:column;}
     .card-photo-wrap{background:var(--navy2);padding:1.5rem 1.5rem 1.1rem;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0;}
     .card-avatar{width:158px;height:158px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,0.2);margin-bottom:0.85rem;flex-shrink:0;background:var(--navy3);}
-    .card-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block;}
+    .card-avatar img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;image-rendering:auto;}
     .card-avatar-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:rgba(255,255,255,0.55);}
     .card-pre{font-family:'DM Sans',sans-serif;font-size:0.62rem;color:rgba(255,255,255,0.5);margin-bottom:0.22rem;text-align:center;font-weight:500;}
     .card-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:#fff;text-align:center;line-height:1.25;margin-bottom:0.15rem;}
@@ -980,25 +980,97 @@ layout: null
     }
 
 
-    /* Education timeline: position/qualification first, date second */
-    #panel-education .tl-role {
-      font-size: clamp(1.25rem, 1.45vw, 1.5rem);
-      line-height: 1.25;
-      margin-bottom: 0.18rem;
+    /* Academic identity and research visual refinement */
+    #panel-home .hero-role {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:baseline;
+      gap:0.12rem;
+      font-size:clamp(1.02rem,1.22vw,1.22rem);
+      line-height:1.45;
     }
-    #panel-education .tl-year {
-      display: inline-block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.76rem;
-      font-style: normal;
-      font-weight: 600;
-      letter-spacing: 0.025em;
-      color: var(--teal);
-      margin-bottom: 0.38rem;
+    #panel-home .hero-designation { color:var(--navy); font-style:normal; font-weight:600; }
+    #panel-home .hero-group { color:var(--muted); font-style:italic; }
+    #panel-home .bio-card .home-section-label,
+    #panel-home .home-content-card .home-section-label {
+      font-size:0.68rem;
+      letter-spacing:0.17em;
+      font-weight:700;
+      margin-bottom:0.5rem;
     }
-    #panel-education .tl-place {
-      line-height: 1.55;
-      margin-bottom: 0.4rem;
+    #panel-home .home-card-heading {
+      font-size:clamp(1.45rem,1.7vw,1.7rem);
+      line-height:1.18;
+      letter-spacing:0.005em;
+      margin-bottom:0.85rem;
+    }
+    #panel-home .home-info-card p {
+      font-size:0.91rem;
+      line-height:1.8;
+      color:var(--body);
+    }
+    #panel-research .panel-title,
+    #panel-research .expertise-divider h2 {
+      font-family:'Cormorant Garamond',Georgia,serif;
+      font-weight:600;
+      letter-spacing:-0.015em;
+    }
+    #panel-research .rc-icon {
+      color:var(--teal);
+      width:2.1rem;
+      height:2.1rem;
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      margin-bottom:0.85rem;
+    }
+    #panel-research .rc-icon svg {
+      width:2rem;
+      height:2rem;
+      display:block;
+      fill:none;
+      stroke:currentColor;
+      stroke-width:1.65;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    #panel-research .rc-title {
+      font-size:1.22rem;
+      font-weight:600;
+      line-height:1.28;
+      margin-bottom:0.5rem;
+    }
+    #panel-research .rc-desc {
+      font-size:0.88rem;
+      line-height:1.72;
+    }
+    #panel-publications .pub-title {
+      font-family:'Cormorant Garamond',Georgia,serif;
+      font-size:clamp(1.18rem,1.45vw,1.38rem);
+      font-weight:600;
+      line-height:1.38;
+      margin-bottom:0.55rem;
+    }
+    #panel-publications .pub-top {
+      margin-bottom:0.65rem;
+    }
+    #panel-publications .pub-yr {
+      font-size:1.05rem;
+    }
+    #panel-publications .pub-badge {
+      border-radius:3px;
+      font-size:0.64rem;
+      font-weight:600;
+      letter-spacing:0.02em;
+    }
+    #panel-contact .cc-val a {
+      text-decoration:underline;
+      text-decoration-color:rgba(20,112,91,.3);
+      text-underline-offset:3px;
+    }
+    @media (max-width:700px) {
+      #panel-home .hero-role { display:block; }
+      #panel-home .hero-separator { display:none; }
     }
 
 </style>
@@ -1011,7 +1083,7 @@ layout: null
     <div class="logo-badge">KP</div>
     <div>
       <div class="logo-name">Karmugilan Panchamoorthy</div>
-      <div class="logo-sub">Institute Postdoctoral Fellow · IIT Hyderabad</div>
+      <div class="logo-sub">IPDF · Structural Steel Research Group, IIT Hyderabad</div>
     </div>
   </a>
   <div class="topbar-nav">
@@ -1082,7 +1154,7 @@ layout: null
       <section class="home-content-card bio-card">
         <div class="home-section-label">ABOUT</div>
         <h1 class="home-heading">Biography</h1>
-        <p class="hero-role">{{ site.author.role }}</p>
+        <p class="hero-role"><span class="hero-designation">Institute Postdoctoral Fellow (IPDF)</span><span class="hero-separator"> · </span><span class="hero-group">Structural Steel Research Group (SSRG)</span></p>
         <p class="hero-dept">{{ site.author.department }} &nbsp;·&nbsp; {{ site.author.institution }}</p>
         <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
         <div class="bio-label">BIO</div>
@@ -1133,7 +1205,22 @@ layout: null
       <div class="research-grid">
         {% for item in site.data.research %}
         <div class="rc">
-          <span class="rc-icon">{{ item.icon }}</span>
+          <span class="rc-icon" aria-hidden="true">
+          {% case item.icon %}
+          {% when "seismic" %}
+          <svg viewBox="0 0 48 48"><path d="M7 39V9M41 39V9M7 13H41M7 39H41M14 39V19M34 39V19M14 19L34 39M34 19L14 39"/><path d="M3 25H10L14 17L19 32L24 21L28 27L32 25H45"/></svg>
+          {% when "frame" %}
+          <svg viewBox="0 0 48 48"><path d="M9 41V8H39V41M5 41H43M9 13H39M9 41L39 13M39 41L9 13M16 8V41M32 8V41"/></svg>
+          {% when "connection" %}
+          <svg viewBox="0 0 48 48"><path d="M5 15H43V33H5Z M18 15V33M30 15V33"/><circle cx="11" cy="21" r="2.2"/><circle cx="11" cy="27" r="2.2"/><circle cx="37" cy="21" r="2.2"/><circle cx="37" cy="27" r="2.2"/><path d="M18 24H30"/></svg>
+          {% when "stability" %}
+          <svg viewBox="0 0 48 48"><path d="M9 8V40M39 8V40M5 8H43M5 40H43"/><path d="M24 8C12 16 12 32 24 40"/><path d="M24 8C36 16 36 32 24 40"/><path d="M18 24H30"/></svg>
+          {% when "experimental" %}
+          <svg viewBox="0 0 48 48"><path d="M10 7H38M14 7V14M34 7V14M14 14H34V20H14Z M20 20V35M28 20V35M16 35H32M10 41H38"/><path d="M24 14V30M20 26L24 30L28 26"/></svg>
+          {% when "computational" %}
+          <svg viewBox="0 0 48 48"><path d="M7 8L24 5L41 8V39L24 43L7 39Z"/><path d="M7 8L24 20L41 8M7 23L24 35L41 23M24 5V43M15.5 11.5V41M32.5 11.5V41M7 23L41 23M7 39L24 20L41 39"/></svg>
+          {% endcase %}
+        </span>
           <div class="rc-title">{{ item.title }}</div>
           <div class="rc-desc">{{ item.desc }}</div>
         </div>
@@ -1169,8 +1256,8 @@ layout: null
       <div class="pub-section active" id="tab-journals">
         {% for pub in site.data.publications.journals %}
         <div class="pub-card">
-          <div class="pub-top"><span class="pub-yr">{{ pub.year }}</span><span class="pub-badge">{{ pub.badge }}</span><span class="pub-v">{{ pub.venue }}</span></div>
           <div class="pub-title">{{ pub.title }}</div>
+          <div class="pub-top"><span class="pub-yr">{{ pub.year }}</span><span class="pub-badge">{{ pub.badge }}</span><span class="pub-v">{{ pub.venue }}</span></div>
           <div class="pub-authors">{{ pub.authors }}</div>
           {% if pub.details %}<div class="pub-details">{{ pub.details }}</div>{% endif %}
           <div class="pub-links">{% if pub.doi_url %}<a href="{{ pub.doi_url }}" class="pub-link" target="_blank">DOI ↗</a><a href="{{ pub.doi_url }}" class="pub-link" target="_blank">Full Paper ↗</a>{% endif %}</div>
@@ -1179,8 +1266,8 @@ layout: null
       <div class="pub-section" id="tab-conferences">
         {% for pub in site.data.publications.conferences %}
         <div class="pub-card">
-          <div class="pub-top"><span class="pub-yr">{{ pub.year }}</span><span class="pub-badge">{{ pub.badge }}</span><span class="pub-v">{{ pub.venue }}</span></div>
           <div class="pub-title">{{ pub.title }}</div>
+          <div class="pub-top"><span class="pub-yr">{{ pub.year }}</span><span class="pub-badge">{{ pub.badge }}</span><span class="pub-v">{{ pub.venue }}</span></div>
           <div class="pub-authors">{{ pub.authors }}</div>
           {% if pub.details %}<div class="pub-details">{{ pub.details }}</div>{% endif %}
           <div class="pub-links">{% if pub.doi_url %}<a href="{{ pub.doi_url }}" class="pub-link" target="_blank">DOI ↗</a>{% endif %}</div>
@@ -1200,8 +1287,8 @@ layout: null
         {% for edu in site.data.education %}
         <div class="tl-item">
           <div class="tl-dot {% if edu.current %}active{% endif %}"></div>
-          <div class="tl-role">{{ edu.role }}</div>
           <div class="tl-year">{{ edu.year }}</div>
+          <div class="tl-role">{{ edu.role }}</div>
           <div class="tl-place">{{ edu.place }}</div>
           {% if edu.cgpa %}<div class="tl-cgpa">CGPA {{ edu.cgpa }}</div>{% endif %}
           {% if edu.points %}<ul class="tl-pts">{% for p in edu.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
@@ -1280,13 +1367,14 @@ layout: null
       <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
       <div class="contact-wrap">
         <div>
-          <p class="contact-intro">I welcome conversations around <strong>cold-formed steel structures</strong>, experimental mechanics, seismic engineering, and research collaborations. Feel free to reach out at <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> — I typically respond within 48 hours.</p>
+          <p class="contact-intro">I welcome conversations around structural steel, seismic engineering, steel connections, experimental mechanics, and research collaborations. Feel free to reach out at <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> — I typically respond within 48 hours.</p>
           <div class="contact-cards">
             <div class="cc"><span class="cc-icon">✉️</span><div><div class="cc-lbl">Institutional Email</div><div class="cc-val"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></div></div></div>
             {% if site.author.email_personal %}<div class="cc"><span class="cc-icon">📧</span><div><div class="cc-lbl">Personal Email</div><div class="cc-val"><a href="mailto:{{ site.author.email_personal }}">{{ site.author.email_personal }}</a></div></div></div>{% endif %}
             <div class="cc"><span class="cc-icon">📞</span><div><div class="cc-lbl">Phone</div><div class="cc-val">{{ site.author.phone }}</div></div></div>
             <div class="cc"><span class="cc-icon">🏛️</span><div><div class="cc-lbl">Institution</div><div class="cc-val">{{ site.author.department }}, {{ site.author.institution }}</div></div></div>
             <div class="cc"><span class="cc-icon">🔬</span><div><div class="cc-lbl">Supervisor</div><div class="cc-val">{{ site.author.supervisor }}</div></div></div>
+            <div class="cc"><span class="cc-icon">🏗️</span><div><div class="cc-lbl">Research Group</div><div class="cc-val"><a href="https://ssrg.civil.iith.ac.in/" target="_blank" rel="noopener">Structural Steel Research Group (SSRG), IIT Hyderabad ↗</a></div></div></div>
             {% if site.author.orcid %}<div class="cc"><span class="cc-icon">🆔</span><div><div class="cc-lbl">ORCID</div><div class="cc-val"><a href="https://orcid.org/{{ site.author.orcid }}" target="_blank">{{ site.author.orcid }}</a></div></div></div>{% endif %}
             {% if site.author.scopus %}<div class="cc"><span class="cc-icon">📊</span><div><div class="cc-lbl">Scopus ID</div><div class="cc-val"><a href="https://www.scopus.com/authid/detail.uri?authorId={{ site.author.scopus }}" target="_blank">{{ site.author.scopus }}</a></div></div></div>{% endif %}
           </div>
@@ -1302,6 +1390,7 @@ layout: null
               <div class="loc-addr">Kandi, Sangareddy District<br/>Telangana, India — 502284<br/><br/>Supervisor: {{ site.author.supervisor }}</div>
               <div class="loc-links">
                 <a href="https://www.iith.ac.in" class="btn btn-navy" target="_blank">IITH Website</a>
+                <a href="https://ssrg.civil.iith.ac.in/" class="btn btn-outline" target="_blank" rel="noopener">SSRG Website</a>
                 <a href="{{ site.cv_file }}" class="btn btn-outline" target="_blank">Download CV</a>
               </div>
             </div>
