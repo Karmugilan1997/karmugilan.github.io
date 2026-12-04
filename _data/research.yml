@@ -1,25 +1,25 @@
-# Research themes
+# Research themes — icon keys are rendered as custom inline engineering SVGs.
 
-- icon: "🌐"
+- icon: "seismic"
   title: "Seismic Behaviour of Steel Structures"
   desc: "Cyclic response, ductility, degradation, energy dissipation, and failure under seismic loading."
 
-- icon: "🏗️"
+- icon: "frame"
   title: "Steel Structural Systems"
-  desc: "Shear walls, bracing systems, and lateral load-resisting mechanisms in steel structures."
+  desc: "Steel frames, shear walls, bracing systems, and lateral load-resisting mechanisms across structural systems."
 
-- icon: "🔩"
+- icon: "connection"
   title: "Steel Connections"
   desc: "Connection strength, load transfer, fastener behaviour, and cyclic performance."
 
-- icon: "⚖️"
+- icon: "stability"
   title: "Stability and Failure"
-  desc: "Buckling, deformation patterns, and member- and system-level failure mechanisms."
+  desc: "Buckling, deformation patterns, instability, and member- and system-level failure mechanisms."
 
-- icon: "🧪"
+- icon: "experimental"
   title: "Experimental Structural Mechanics"
-  desc: "Component- and full-scale testing, cyclic protocols, instrumentation, and 3D digital image correlation."
+  desc: "Component- and full-scale testing, cyclic protocols, instrumentation, and full-field deformation measurement."
 
-- icon: "💻"
+- icon: "computational"
   title: "Computational and Seismic Assessment"
   desc: "Nonlinear finite-element modelling, mechanics-based analysis, and performance-oriented seismic assessment."
