@@ -5,7 +5,7 @@
 
 title: "Karmugilan Panchamoorthy"
 tagline: "Structural Engineering · Cold-Formed Steel · Experimental Mechanics"
-description: "PhD Candidate | Structural Engineering | IIT Hyderabad"
+description: "Institute Postdoctoral Fellow | Structural Engineering | IIT Hyderabad"
 url: "https://karmugilan1997.github.io"
 baseurl: ""
 
@@ -13,7 +13,7 @@ author:
   name: "Karmugilan Panchamoorthy"
   initials: "KP"
   photo: "images/Profile_Kar_sideview.png"
-  role: "PhD Candidate – Structural Engineering"
+  role: "Institute Postdoctoral Fellow (IPDF) – Structural Engineering"
   department: "Department of Civil Engineering"
   institution: "Indian Institute of Technology Hyderabad"
   location: "IIT Hyderabad, India – 502284"
@@ -28,17 +28,10 @@ author:
   googlescholar: "https://scholar.google.com/citations?user=X2T3ayQAAAAJ&hl=en"
   github: "https://github.com/Karmugilan1997"
   researchgate: "https://www.researchgate.net/profile/Karmugilan-Panchamoorthy"
-  bio: "PhD Candidate in Structural Engineering at IIT Hyderabad, specialising in cold-formed steel (CFS) shear wall systems under in-plane seismic loading. Research spans large-scale experimental testing, Abaqus FEM simulation, and 3D Digital Image Correlation (DIC). Supervised by Prof. Mahendrakumar Madhavan."
+  bio: "Institute Postdoctoral Fellow in the Department of Civil Engineering at IIT Hyderabad. My research focuses on the structural and seismic performance of cold-formed steel (CFS) systems, particularly shear walls and lateral load-resisting systems. My work combines full-scale experimental investigations, nonlinear finite-element modelling, and 3D digital image correlation to understand strength, stiffness, ductility, energy dissipation, and failure mechanisms."
 
-cv_file: "files/Karmugilan_CV-21062026.pdf"
+cv_file: "files/Karmugilan_CV.pdf"
 
-stats:
-  - number: "3"
-    label: "Journal Papers"
-  - number: "1"
-    label: "Conference Paper"
-  - number: "4+"
-    label: "Years of Research"
 
 markdown: kramdown
 theme: minima
