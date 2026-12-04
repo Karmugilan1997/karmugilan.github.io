@@ -18,8 +18,13 @@ memberships:
 #   since: "2023"
 
 conferences_attended:
+  - year: "2026"
+    name: "STESSA 2026 — Stability and Seismic Behaviour of Steel Structures"
+    location: "IIT Delhi, India"
+    role: "Presenter"
+
   - year: "2025"
-    name: "SDSS 2025 - International Colloquium on Stability and Ductility of Steel Structures"
+    name: "SDSS 2025 — International Colloquium on Stability and Ductility of Steel Structures"
     location: "International"
     role: "Presenter"
 
