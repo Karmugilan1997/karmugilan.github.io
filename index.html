@@ -761,7 +761,142 @@ layout: null
       #panel-home .home-cta-row .btn:first-child { grid-column: 1 / -1; }
     }
 
-  </style>
+  
+    /* ── FINAL POLISH: rounded surfaces and independent research scrolling ── */
+    #panel-home .profile-card,
+    #panel-home .home-content-card,
+    #panel-home .sidebar-cv {
+      border-radius: 12px;
+    }
+    #panel-home .profile-card {
+      overflow: hidden;
+    }
+    #panel-home .card-photo-wrap {
+      border-radius: 12px 12px 0 0;
+    }
+    #panel-home .home-content-card {
+      overflow: hidden;
+    }
+
+    /* Keep the portrait only in the left profile sidebar. */
+    #panel-home .home-main .card-avatar,
+    #panel-home .home-main img {
+      display: none;
+    }
+    #panel-home .home-sidebar .card-avatar,
+    #panel-home .home-sidebar .card-avatar img {
+      display: block;
+    }
+
+    /* Research page: let the full content scroll as one column.
+       Hide the old floating section label, which otherwise overlays the title. */
+    #panel-research {
+      overflow: hidden;
+    }
+    #panel-research > .sec-label {
+      display: none;
+    }
+    #panel-research .panel-inner {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 5.1rem clamp(1.5rem, 4vw, 4.5rem) 5.5rem;
+      scroll-padding-top: 1.5rem;
+      overscroll-behavior: contain;
+    }
+    #panel-research .research-grid {
+      border-radius: 12px;
+      overflow: hidden;
+      gap: 1px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    #panel-research .rc {
+      min-width: 0;
+      min-height: 150px;
+      padding: clamp(1rem, 1.5vw, 1.45rem);
+      border-left: 0;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .rc-title {
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .rc-desc {
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .expertise-divider {
+      margin-top: 2.2rem;
+      padding-top: 0.25rem;
+    }
+    #panel-research .expertise-divider .sec-label {
+      position: static;
+      display: block;
+      margin-bottom: 0.55rem;
+      font-size: 0.62rem;
+    }
+    #panel-research .skills-grid {
+      border-radius: 12px;
+      overflow: hidden;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    #panel-research .skill-card {
+      min-width: 0;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .skill-tags {
+      align-items: flex-start;
+    }
+    #panel-research .skill-tag {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+      border-radius: 5px;
+    }
+    #panel-research .title-rule {
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 960px) {
+      #panel-research {
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+      }
+      #panel-research .panel-inner {
+        height: auto;
+        overflow: visible;
+        padding: 4.8rem 1.2rem 2.5rem;
+      }
+      #panel-research .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #panel-research .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      #panel-research .panel-inner {
+        padding: 4.5rem 0.9rem 2rem;
+      }
+      #panel-research .research-grid {
+        grid-template-columns: 1fr;
+      }
+      #panel-research .rc {
+        min-height: auto;
+        padding: 1rem 1.1rem;
+      }
+    }
+
+</style>
 </head>
 <body>
 
