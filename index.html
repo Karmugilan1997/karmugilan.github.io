@@ -979,6 +979,28 @@ layout: null
       }
     }
 
+
+    /* Education timeline: position/qualification first, date second */
+    #panel-education .tl-role {
+      font-size: clamp(1.25rem, 1.45vw, 1.5rem);
+      line-height: 1.25;
+      margin-bottom: 0.18rem;
+    }
+    #panel-education .tl-year {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      color: var(--teal);
+      margin-bottom: 0.38rem;
+    }
+    #panel-education .tl-place {
+      line-height: 1.55;
+      margin-bottom: 0.4rem;
+    }
+
 </style>
 </head>
 <body>
@@ -1178,8 +1200,8 @@ layout: null
         {% for edu in site.data.education %}
         <div class="tl-item">
           <div class="tl-dot {% if edu.current %}active{% endif %}"></div>
-          <div class="tl-year">{{ edu.year }}</div>
           <div class="tl-role">{{ edu.role }}</div>
+          <div class="tl-year">{{ edu.year }}</div>
           <div class="tl-place">{{ edu.place }}</div>
           {% if edu.cgpa %}<div class="tl-cgpa">CGPA {{ edu.cgpa }}</div>{% endif %}
           {% if edu.points %}<ul class="tl-pts">{% for p in edu.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
