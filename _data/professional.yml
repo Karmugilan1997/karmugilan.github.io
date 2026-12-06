@@ -11,6 +11,10 @@ memberships:
   - body: "American Society of Civil Engineers (ASCE)"
     level: "Member"
     since: "2026"
+
+  - body: "Institution of Structural Engineers (IStructE)"
+    level: "Student Member"
+    since: "2026"
     
   - body: "American Society of Civil Engineers (ASCE)"
     level: "Student Member"
