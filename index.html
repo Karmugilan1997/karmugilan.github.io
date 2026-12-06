@@ -1133,6 +1133,93 @@ layout: null
       #panel-home .site-footer {margin-top:1.5rem;}
     }
 
+    
+
+    /* ── PROFILE SIDEBAR READABILITY ── */
+    #panel-home .cr-lbl {
+      font-size: 0.68rem;
+      line-height: 1.35;
+      color: rgba(255,255,255,0.58);
+    }
+    #panel-home .cr-val {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    #panel-home .card-soc {
+      font-size: 0.68rem;
+      padding: 0.24rem 0.58rem;
+    }
+    #panel-home .card-pre,
+    #panel-home .card-role {
+      font-size: 0.7rem;
+    }
+
+    /* ── COLOUR-CODED RESEARCH THEME ICONS ── */
+    #panel-research .rc-icon {
+      width: 2.65rem;
+      height: 2.65rem;
+      padding: 0.35rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: #eaf1f8;
+      color: #285b86;
+      margin-bottom: 0.9rem;
+    }
+    #panel-research .rc:nth-child(2) .rc-icon {
+      background: #e8f3ef;
+      color: #24745a;
+    }
+    #panel-research .rc:nth-child(3) .rc-icon {
+      background: #f8eee5;
+      color: #ad6630;
+    }
+    #panel-research .rc:nth-child(4) .rc-icon {
+      background: #f1ecf8;
+      color: #7656a5;
+    }
+    #panel-research .rc:nth-child(5) .rc-icon {
+      background: #eaf2f5;
+      color: #34788a;
+    }
+    #panel-research .rc:nth-child(6) .rc-icon {
+      background: #f7edf0;
+      color: #a34d68;
+    }
+    #panel-research .rc-icon svg {
+      width: 2rem;
+      height: 2rem;
+      stroke: currentColor;
+      stroke-width: 1.8;
+    }
+
+    /* ── COPYRIGHT-ONLY FOOTERS ── */
+    .site-footer {
+      justify-content: flex-end;
+      min-height: 2.8rem;
+      padding-top: 0.8rem;
+    }
+    .footer-copy {
+      margin-left: auto;
+      text-align: right;
+      font-size: 0.72rem;
+    }
+    #panel-home .site-footer {
+      margin-top: 1.1rem;
+    }
+    @media (max-width: 960px) {
+      .site-footer {
+        justify-content: center;
+        min-height: 2.5rem;
+      }
+      .footer-copy {
+        width: 100%;
+        text-align: center;
+        margin-left: 0;
+      }
+    }
+
     </style>
 </head>
 <body>
@@ -1248,13 +1335,6 @@ layout: null
         <a href="{{ site.cv_file }}" class="btn btn-outline" target="_blank">Download CV</a>
         <button class="btn btn-outline" onclick="goTo(5)">Contact</button>
       <footer class="site-footer">
-        <div class="footer-brand">
-          <span class="footer-mark" aria-hidden="true">KP</span>
-          <div>
-            <div class="footer-name">Karmugilan Panchamoorthy</div>
-            <div class="footer-affiliation">Institute Postdoctoral Fellow · Structural Steel Research Group · IIT Hyderabad</div>
-          </div>
-        </div>
         <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
       </footer>
     </main>
@@ -1305,13 +1385,6 @@ layout: null
         </div>{% endfor %}
       </div>
             <footer class="site-footer">
-        <div class="footer-brand">
-          <span class="footer-mark" aria-hidden="true">KP</span>
-          <div>
-            <div class="footer-name">Karmugilan Panchamoorthy</div>
-            <div class="footer-affiliation">Institute Postdoctoral Fellow · Structural Steel Research Group · IIT Hyderabad</div>
-          </div>
-        </div>
         <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
       </footer>
     </div>
@@ -1349,13 +1422,6 @@ layout: null
         </div>{% endfor %}
       </div>
             <footer class="site-footer">
-        <div class="footer-brand">
-          <span class="footer-mark" aria-hidden="true">KP</span>
-          <div>
-            <div class="footer-name">Karmugilan Panchamoorthy</div>
-            <div class="footer-affiliation">Institute Postdoctoral Fellow · Structural Steel Research Group · IIT Hyderabad</div>
-          </div>
-        </div>
         <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
       </footer>
     </div>
@@ -1380,13 +1446,6 @@ layout: null
         </div>{% endfor %}
       </div>
             <footer class="site-footer">
-        <div class="footer-brand">
-          <span class="footer-mark" aria-hidden="true">KP</span>
-          <div>
-            <div class="footer-name">Karmugilan Panchamoorthy</div>
-            <div class="footer-affiliation">Institute Postdoctoral Fellow · Structural Steel Research Group · IIT Hyderabad</div>
-          </div>
-        </div>
         <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
       </footer>
     </div>
@@ -1451,13 +1510,6 @@ layout: null
         </div>
       </div>
             <footer class="site-footer">
-        <div class="footer-brand">
-          <span class="footer-mark" aria-hidden="true">KP</span>
-          <div>
-            <div class="footer-name">Karmugilan Panchamoorthy</div>
-            <div class="footer-affiliation">Institute Postdoctoral Fellow · Structural Steel Research Group · IIT Hyderabad</div>
-          </div>
-        </div>
         <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
       </footer>
     </div>
@@ -1504,13 +1556,6 @@ layout: null
       </div>
 
       <footer class="site-footer">
-        <div class="footer-brand">
-          <span class="footer-mark" aria-hidden="true">KP</span>
-          <div>
-            <div class="footer-name">Karmugilan Panchamoorthy</div>
-            <div class="footer-affiliation">Institute Postdoctoral Fellow · Structural Steel Research Group · IIT Hyderabad</div>
-          </div>
-        </div>
         <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
       </footer>
     </div>
