@@ -37,7 +37,7 @@ stats:
     label: "Journal Papers"
   - number: "4"
     label: "Conference Paper"
-  - number: "5+"
+  - number: "4+"
     label: "Years of Research"
 
 markdown: kramdown
