@@ -1,43 +1,332 @@
-from pathlib import Path
-import re
-
-src = Path("/mnt/data/Pasted text.txt")
-html = src.read_text(encoding="utf-8")
-
-# Replace the contact-specific CSS while preserving the rest of the site's design.
-old_css = """    /* ═══ CONTACT ═══ */
-    #panel-contact{background:var(--bg);}
-    .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
-    .contact-intro{font-size:1rem;color:var(--body);line-height:1.95;margin-bottom:1.6rem;}
-    .contact-intro a{color:var(--teal);text-decoration:none;}
-    .contact-intro a:hover{text-decoration:underline;}
-
-    /* Contact items — proper font, no uppercase */
-    .contact-cards{display:flex;flex-direction:column;}
-    .cc{display:flex;align-items:flex-start;gap:0.85rem;padding:0.85rem 1.1rem;border:1px solid var(--border);border-top:none;background:var(--card);transition:background 0.2s;}
-    .cc:first-child{border-top:1px solid var(--border);}
-    .cc:hover{background:var(--teal-l);}
-    .cc-icon{font-size:0.95rem;flex-shrink:0;margin-top:0.26rem;}
-    .cc-lbl{
-      font-family:'DM Sans',sans-serif;font-size:0.62rem;
-      color:var(--teal);margin-bottom:0.1rem;font-weight:600;
-      /* NO uppercase */
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ site.author.name }} | {{ site.author.institution }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:      #edf0f5;
+      --white:   #f9fafb;
+      --card:    #ffffff;
+      --border:  #dde3ed;
+      --border2: #c4ccd8;
+      --navy:    #1c3355;
+      --navy2:   #142644;
+      --navy3:   #0d1c36;
+      --navy-l:  #eaeff8;
+      --teal:    #1a5c4a;
+      --teal2:   #12432e;
+      --teal-l:  #eaf4f0;
+      --ink:     #181820;
+      --ink2:    #2a2a36;
+      --body:    #38384a;
+      --muted:   #64647a;
+      --muted2:  #9898b0;
+      --gold:    #b8860b;
     }
-    .cc-val{font-size:0.88rem;color:var(--ink2);line-height:1.4;}
-    .cc-val a{color:var(--ink2);text-decoration:none;}
-    .cc-val a:hover{color:var(--teal);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;overflow:hidden;}
+    body{
+      font-family:'DM Sans',system-ui,sans-serif;
+      background:var(--bg);color:var(--body);
+      font-size:16px;line-height:1.75;
+      -webkit-font-smoothing:antialiased;
+      border-top:0;
+    }
+    ::-webkit-scrollbar{width:3px;height:3px;}
+    ::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px;}
 
-    /* Location box */
-    .loc-box{border:1px solid var(--border);overflow:hidden;background:var(--card);}
-    .loc-top{background:var(--navy3);color:#fff;padding:1.6rem 1.8rem;}
-    .loc-eyebrow{font-family:'DM Mono',monospace;font-size:0.5rem;color:rgba(255,255,255,0.42);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.4rem;}
-    .loc-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:0.25rem;}
-    .loc-dept{font-size:0.82rem;opacity:0.68;line-height:1.5;}
-    .loc-body{padding:1.3rem 1.8rem;}
-    .loc-addr{font-size:0.86rem;color:var(--muted);line-height:1.85;margin-bottom:1.3rem;}
-    .loc-links{display:flex;gap:0.55rem;flex-wrap:wrap;}
-"""
-new_css = """    /* ═══ CONTACT ═══ */
+    /* HORIZONTAL SCROLL */
+    .h-scroll{display:flex;width:100vw;height:100vh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;}
+    .h-scroll::-webkit-scrollbar{height:2px;}
+    .h-scroll::-webkit-scrollbar-thumb{background:rgba(25,43,65,.28);}
+    .panel{min-width:100vw;height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+
+    /* ── TOPBAR ── */
+    .topbar{
+      position:fixed;top:3px;left:0;right:0;z-index:100;height:56px;
+      background:rgba(237,240,245,0.97);backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(28,51,85,0.1);
+      display:flex;align-items:center;justify-content:space-between;padding:0 2rem;gap:1rem;
+    }
+    .logo{display:flex;align-items:center;gap:0.7rem;text-decoration:none;flex-shrink:0;}
+    .logo-badge{width:32px;height:32px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;flex-shrink:0;}
+    .logo-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.2;white-space:nowrap;}
+    .logo-sub{font-family:'DM Sans',sans-serif;font-size:0.6rem;color:var(--muted);white-space:nowrap;}
+    .topbar-nav{display:flex;flex-shrink:1;overflow:hidden;}
+    .nav-btn{
+      font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:500;
+      color:var(--muted);background:none;border:none;cursor:pointer;
+      padding:0 0.95rem;height:56px;
+      transition:color 0.2s;position:relative;white-space:nowrap;
+    }
+    .nav-btn::after{content:'';position:absolute;bottom:0;left:15%;right:15%;height:2px;background:var(--teal);transform:scaleX(0);transition:transform 0.3s;}
+    .nav-btn:hover{color:var(--ink);}
+    .nav-btn.active{color:var(--navy);font-weight:600;}
+    .nav-btn.active::after{transform:scaleX(1);}
+    .ham-btn{display:none;flex-shrink:0;background:none;border:1px solid var(--border2);padding:0.28rem 0.5rem;cursor:pointer;color:var(--navy);font-size:1.1rem;line-height:1;}
+    .mobile-menu{display:none;position:fixed;top:59px;left:0;right:0;z-index:99;background:rgba(237,240,245,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-direction:column;padding:0.5rem 0;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu .nav-btn{height:44px;text-align:left;padding:0 2rem;}
+
+    /* ARROWS */
+    .arrow{position:fixed;top:50%;z-index:200;transform:translateY(-50%);color:var(--muted2);font-size:1.6rem;width:24px;height:80px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.35s;background:none;border:none;opacity:0.18;}
+    .arrow:hover{opacity:0.7;color:var(--teal);}
+    .arrow.left{left:0;}.arrow.right{right:0;}
+    .arrow.hidden{opacity:0;pointer-events:none;}
+
+    /* DOTS */
+    .nav-dots{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;gap:0.4rem;z-index:300;}
+    .dot{width:5px;height:5px;border-radius:50%;background:var(--border2);border:none;cursor:pointer;transition:all 0.35s;padding:0;}
+    .dot.active{background:var(--teal);width:18px;border-radius:3px;}
+
+    /* SECTION LABEL */
+    .sec-label{
+      position:absolute;top:71px;left:3.5rem;
+      font-family:'DM Mono',monospace;font-size:0.56rem;
+      color:var(--teal);letter-spacing:0.2em;text-transform:uppercase;
+      display:flex;align-items:center;gap:0.6rem;opacity:0.7;
+    }
+    .sec-label::after{content:'';width:24px;height:1px;background:var(--teal);}
+
+    /* ═══ HOME ═══ */
+    #panel-home{flex-direction:row;background:var(--bg);padding-top:59px;}
+    .home-left{flex:1 1 0;min-width:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:2rem 1rem 2rem clamp(2rem,6vw,6rem);}
+    #panel-home{justify-content:center;gap:clamp(1.5rem,4vw,4.5rem);}
+    #panel-home .home-left{max-width:900px;}
+
+    .home-left::-webkit-scrollbar{width:2px;}
+
+    .hero-name{
+      font-family:'Cormorant Garamond',serif;font-weight:700;
+      line-height:1.0;color:var(--ink);letter-spacing:-0.02em;
+      margin-bottom:0.85rem;white-space:nowrap;word-break:normal;overflow-wrap:normal;
+      font-size:clamp(2.6rem,4.1vw,4.8rem);
+    }
+    .fn{font-size:inherit;display:inline;color:var(--ink);}
+    .ln{font-size:inherit;display:inline;color:var(--navy);}
+
+    .hero-role{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:clamp(1.1rem,1.5vw,1.4rem);color:var(--muted);
+      margin-bottom:0.2rem;line-height:1.3;
+    }
+    .hero-dept{
+      font-family:'DM Sans',sans-serif;font-size:clamp(0.8rem,0.95vw,0.92rem);
+      color:var(--muted);margin-bottom:1.6rem;line-height:1.5;
+    }
+    .rule{width:38px;height:2px;background:var(--teal);margin-bottom:1.1rem;}
+
+    .hero-bio{
+      font-size:clamp(0.9rem,1.05vw,1rem);color:var(--body);
+      line-height:2;max-width:540px;margin-bottom:2rem;
+      padding-left:1rem;border-left:2px solid var(--navy);
+    }
+    .hero-bio strong{color:var(--ink);font-weight:600;}
+
+    /* Stats */
+    .stat-row{display:inline-flex;margin-bottom:1.5rem;border:1px solid var(--border);}
+    .stat-box{text-align:center;padding:0.9rem 1.8rem;min-width:110px;border-right:1px solid var(--border);}
+    .stat-box:last-child{border-right:none;}
+    .stat-n{font-family:'Times New Roman',Times,Georgia,serif;font-size:2.6rem;font-weight:700;color:var(--navy);display:block;line-height:1;letter-spacing:0.01em;}
+    .stat-l{font-family:'DM Sans',sans-serif;font-size:0.74rem;color:var(--muted);margin-top:0.28rem;font-weight:500;}
+
+    /* Buttons */
+    .cta-row{display:flex;gap:0.55rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+    .btn{font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.8rem;padding:0.65rem 1.4rem;text-decoration:none;cursor:pointer;border:none;transition:all 0.2s;display:inline-block;}
+    .btn-navy{background:var(--navy);color:#fff;}.btn-navy:hover{background:var(--navy2);}
+    .btn-teal{background:var(--teal);color:#fff;}.btn-teal:hover{background:var(--teal2);}
+    .btn-outline{background:transparent;color:var(--ink2);border:1px solid var(--border2);}.btn-outline:hover{border-color:var(--navy);color:var(--navy);}
+
+    /* Social */
+    .social-row{display:flex;gap:0.38rem;flex-wrap:wrap;}
+    .soc{font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;padding:0.26rem 0.7rem;color:var(--muted);border:1px solid var(--border);text-decoration:none;transition:all 0.2s;background:var(--card);}
+    .soc:hover{color:var(--teal);border-color:var(--teal);}
+
+    /* ── PROFILE CARD ── */
+    .home-right{flex:0 0 330px;display:flex;align-items:center;justify-content:center;padding:0.5rem clamp(2rem,5vw,5rem) 0.5rem 0;}
+    .profile-card{width:300px;background:var(--navy);box-shadow:0 12px 48px rgba(12,28,54,0.25);overflow:hidden;max-height:calc(100vh - 80px);display:flex;flex-direction:column;}
+    .card-photo-wrap{background:var(--navy2);padding:1.5rem 1.5rem 1.1rem;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0;}
+    .card-avatar{width:158px;height:158px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,0.2);margin-bottom:0.85rem;flex-shrink:0;background:var(--navy3);}
+    .card-avatar img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block;image-rendering:auto;}
+    .card-avatar-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:rgba(255,255,255,0.55);}
+    .card-pre{font-family:'DM Sans',sans-serif;font-size:0.62rem;color:rgba(255,255,255,0.5);margin-bottom:0.22rem;text-align:center;font-weight:500;}
+    .card-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:#fff;text-align:center;line-height:1.25;margin-bottom:0.15rem;}
+    .card-role{font-family:'DM Sans',sans-serif;font-size:0.62rem;color:rgba(255,255,255,0.5);text-align:center;}
+    .card-body{overflow-y:auto;flex:1;}
+    .card-body::-webkit-scrollbar{width:2px;}
+    .card-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);}
+    .card-row{display:flex;align-items:flex-start;gap:0.6rem;padding:0.55rem 1.15rem;border-bottom:1px dotted rgba(255,255,255,0.1);transition:background 0.2s;}
+    .card-row:hover{background:rgba(255,255,255,0.05);}
+    .cr-icon{color:rgba(255,255,255,0.35);flex-shrink:0;font-size:0.75rem;margin-top:0.22rem;}
+    .cr-lbl{font-family:'DM Sans',sans-serif;font-size:0.55rem;color:rgba(255,255,255,0.38);margin-bottom:0.06rem;font-weight:500;}
+    .cr-val{font-size:0.8rem;color:rgba(255,255,255,0.86);line-height:1.4;}
+    .cr-val a{color:rgba(255,255,255,0.86);text-decoration:none;}
+    .cr-val a:hover{color:#fff;}
+    .card-socials{padding:0.6rem 1.15rem 0.8rem;display:flex;flex-wrap:wrap;gap:0.28rem;border-top:1px solid rgba(255,255,255,0.08);flex-shrink:0;}
+    .card-soc{font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:500;padding:0.2rem 0.55rem;color:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.18);background:transparent;text-decoration:none;transition:all 0.2s;}
+    .card-soc:hover{background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.38);}
+
+    /* ═══ SHARED PANEL ═══ */
+    .panel-inner{flex:1;overflow-y:auto;overflow-x:hidden;padding:5rem 4rem 2.5rem 5%;display:flex;flex-direction:column;}
+    .panel-inner::-webkit-scrollbar{width:2px;}
+    .panel-inner::-webkit-scrollbar-thumb{background:rgba(25,43,65,.28);}
+
+    /* Panel header — elegant, editorial */
+    .panel-title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.9rem,3vw,3rem);font-weight:700;
+      color:var(--ink);line-height:1.08;margin-bottom:0.4rem;
+    }
+    /* panel-sub — italic serif, NOT uppercase, proper readable size */
+    .panel-sub{
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic;font-size:clamp(1rem,1.2vw,1.15rem);
+      color:var(--muted);line-height:1.4;
+    }
+    .title-rule{display:flex;align-items:center;gap:0.65rem;margin:0.9rem 0 2rem;}
+    .tr-line{width:36px;height:2px;background:var(--teal);}
+    .tr-dot{width:5px;height:5px;background:var(--teal);border-radius:50%;}
+
+    /* ═══ RESEARCH ═══ */
+    #panel-research{background:var(--bg);}
+    .research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);align-content:start;}
+    .rc{
+      background:var(--card);padding:1.6rem 1.8rem;
+      transition:all 0.3s;
+      border-left:3px solid transparent;
+    }
+    .rc:hover{background:var(--teal-l);border-left-color:var(--teal);}
+    .rc-icon{font-size:1.4rem;margin-bottom:0.7rem;display:block;}
+    .rc-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:0.45rem;line-height:1.3;}
+    .rc-desc{font-size:0.85rem;color:var(--muted);line-height:1.78;}
+
+    /* ═══ PUBLICATIONS ═══ */
+    #panel-publications{background:var(--bg);}
+    .pub-tabs{display:flex;margin-bottom:1.8rem;border-bottom:1px solid var(--border);}
+    .pub-tab{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1rem;color:var(--muted);background:none;border:none;cursor:pointer;padding:0.6rem 1.4rem;position:relative;transition:color 0.2s;font-feature-settings:'lnum';}
+    .pub-tab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--teal);transform:scaleX(0);transition:transform 0.3s;}
+    .pub-tab.active{color:var(--navy);}
+    .pub-tab.active::after{transform:scaleX(1);}
+    .pub-section{display:none;flex-direction:column;gap:1rem;}
+    .pub-section.active{display:flex;}
+    .pub-card{padding:1.4rem 1.8rem;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--navy);transition:all 0.25s;}
+    .pub-card:hover{border-left-color:var(--teal);background:var(--teal-l);}
+    .pub-top{display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;margin-bottom:0.55rem;}
+    .pub-yr{font-family:'Times New Roman',Times,Georgia,serif;font-size:1.2rem;font-weight:700;color:var(--navy);}
+    .pub-badge{font-family:'DM Sans',sans-serif;font-size:0.58rem;padding:0.1rem 0.55rem;background:var(--navy-l);color:var(--navy);border:1px solid rgba(28,51,85,0.2);font-weight:500;}
+    .pub-v{font-size:0.82rem;color:var(--muted);font-style:italic;}
+    .pub-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--ink);line-height:1.48;margin-bottom:0.3rem;}
+    .pub-authors{font-size:0.84rem;color:var(--muted);margin-bottom:0.22rem;}
+    .pub-authors strong{color:var(--ink2);font-weight:600;}
+    .pub-details{font-size:0.75rem;color:var(--muted2);font-style:italic;margin-bottom:0.6rem;}
+    .pub-links{display:flex;gap:0.4rem;}
+    .pub-link{font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;color:var(--navy);text-decoration:none;padding:0.18rem 0.6rem;border:1px solid rgba(28,51,85,0.28);transition:all 0.2s;}
+    .pub-link:hover{background:var(--navy);color:#fff;}
+
+    /* ═══ SKILLS ═══ */
+    #panel-skills{background:var(--bg);}
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);align-content:start;}
+    .skill-card{background:var(--card);padding:1.6rem 1.8rem;transition:background 0.25s;}
+    .skill-card:hover{background:var(--teal-l);}
+    .skill-head{
+      display:flex;align-items:center;gap:0.6rem;
+      font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;
+      color:var(--ink);margin-bottom:1rem;padding-bottom:0.6rem;
+      border-bottom:1px solid var(--border);
+    }
+    .sh-icon{font-size:1rem;}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+    .skill-tag{
+      font-family:'DM Sans',sans-serif;font-size:0.76rem;
+      padding:0.26rem 0.75rem;
+      color:var(--body);border:1px solid var(--border);
+      background:var(--bg);transition:all 0.2s;
+    }
+    .skill-tag:hover{color:var(--teal);border-color:var(--teal);background:var(--teal-l);}
+
+    /* ═══ EDUCATION — no CGPA box ═══ */
+    #panel-education{background:var(--bg);}
+    .timeline{position:relative;padding-left:2.2rem;}
+    .timeline::before{content:'';position:absolute;left:0;top:12px;bottom:0;width:1px;background:linear-gradient(var(--navy),transparent);opacity:0.18;}
+    .tl-item{position:relative;margin-bottom:2.5rem;}
+    .tl-dot{position:absolute;left:-2.55rem;top:0.42rem;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--border2);}
+    .tl-dot.active{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 4px rgba(26,92,74,0.12);}
+    .tl-year{font-family:'Times New Roman',Times,Georgia,serif;font-size:0.88rem;font-weight:700;color:var(--teal);margin-bottom:0.3rem;font-style:italic;}
+    .tl-role{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--ink);margin-bottom:0.12rem;}
+    .tl-place{font-size:0.86rem;color:var(--muted);margin-bottom:0.35rem;}
+    /* CGPA — plain text, no box */
+    .tl-cgpa{font-family:'DM Sans',sans-serif;font-size:0.82rem;color:var(--teal);font-weight:600;margin-bottom:0.55rem;}
+    .tl-pts{list-style:none;}
+    .tl-pts li{font-size:0.84rem;color:var(--muted);line-height:1.8;padding-left:1rem;position:relative;margin-bottom:0.14rem;}
+    .tl-pts li::before{content:'';position:absolute;left:0;top:0.65rem;width:6px;height:1px;background:var(--teal);opacity:0.5;}
+
+    /* ═══ ACTIVITIES — significantly improved ═══ */
+    #panel-activities{background:var(--bg);}
+    .act-layout{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);flex:1;align-content:start;}
+    .act-col{background:var(--card);padding:1.6rem 1.8rem;overflow-y:auto;}
+    .act-col::-webkit-scrollbar{width:2px;}
+
+    .act-section-title{
+      font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;
+      color:var(--ink);margin-bottom:1rem;padding-bottom:0.6rem;
+      border-bottom:2px solid var(--teal);display:flex;align-items:center;gap:0.5rem;
+    }
+    .act-section-title + .act-section-title{margin-top:1.5rem;}
+
+    /* Award items */
+    .award-item{padding:0.9rem 0;border-bottom:1px solid var(--border);}
+    .award-item:last-child{border-bottom:none;padding-bottom:0;}
+    .award-year{font-family:'Times New Roman',Times,Georgia,serif;font-size:0.85rem;font-weight:700;color:var(--teal);margin-bottom:0.18rem;font-style:italic;}
+    .award-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.1rem;}
+    .award-body{font-size:0.8rem;color:var(--muted);font-style:italic;margin-bottom:0.18rem;}
+    .award-desc{font-size:0.8rem;color:var(--muted);}
+
+    /* Teaching */
+    .teach-item{padding:0.9rem 0;border-bottom:1px solid var(--border);}
+    .teach-item:last-child{border-bottom:none;padding-bottom:0;}
+    .teach-meta{font-family:'DM Mono',monospace;font-size:0.52rem;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.22rem;}
+    .teach-course{font-family:'Cormorant Garamond',serif;font-size:0.98rem;font-weight:600;color:var(--ink);margin-bottom:0.1rem;}
+    .teach-role{font-size:0.78rem;color:var(--muted);margin-bottom:0.32rem;}
+    .teach-duties{list-style:none;}
+    .teach-duties li{font-size:0.78rem;color:var(--muted);line-height:1.7;padding-left:0.85rem;position:relative;margin-bottom:0.08rem;}
+    .teach-duties li::before{content:'';position:absolute;left:0;top:0.58rem;width:5px;height:1px;background:var(--teal);opacity:0.45;}
+
+    /* Review list */
+    .review-list{list-style:none;margin-bottom:0.5rem;}
+    .review-list li{
+      font-size:0.86rem;color:var(--body);padding:0.48rem 0;
+      border-bottom:1px dotted var(--border);line-height:1.5;
+      display:flex;align-items:flex-start;gap:0.5rem;
+    }
+    .review-list li::before{content:"›";color:var(--teal);font-size:1rem;flex-shrink:0;margin-top:-0.1rem;}
+    .review-list li:last-child{border-bottom:none;}
+
+    /* Membership tags */
+    .mem-list{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;}
+    .mem-tag{
+      font-family:'DM Sans',sans-serif;font-size:0.74rem;
+      padding:0.28rem 0.75rem;
+      color:var(--navy);border:1px solid rgba(28,51,85,0.25);
+      background:var(--navy-l);font-weight:500;
+    }
+
+    /* Conference items */
+    .conf-item{
+      display:flex;align-items:flex-start;gap:0.8rem;
+      padding:0.48rem 0;border-bottom:1px dotted var(--border);
+    }
+    .conf-item:last-child{border-bottom:none;}
+    .conf-year{font-family:'Times New Roman',Times,Georgia,serif;font-size:0.88rem;font-weight:700;color:var(--teal);flex-shrink:0;margin-top:0.04rem;font-style:italic;}
+    .conf-name{font-size:0.82rem;color:var(--body);line-height:1.5;flex:1;}
+    .conf-badge{font-family:'DM Sans',sans-serif;font-size:0.56rem;color:var(--white);background:var(--teal);padding:0.1rem 0.5rem;flex-shrink:0;margin-top:0.14rem;font-weight:500;}
+
+    /* ═══ CONTACT ═══ */
     #panel-contact{background:var(--bg);}
     #panel-contact .panel-inner{
       padding-left:clamp(2rem,5vw,5rem);
@@ -109,24 +398,1167 @@ new_css = """    /* ═══ CONTACT ═══ */
       .loc-links{display:grid;grid-template-columns:1fr;}
       #panel-contact .loc-links .btn{text-align:center;}
     }
-"""
-if old_css not in html:
-    raise ValueError("Could not find the exact existing Contact CSS block; no file was written.")
-html = html.replace(old_css, new_css, 1)
 
-# Remove an older tiny-link underline override; new contact styles provide clearer hover treatment.
-html = html.replace("""    #panel-contact .cc-val a {
-      text-decoration:underline;
-      text-decoration-color:rgba(20,112,91,.3);
-      text-underline-offset:3px;
+    /* ── RESPONSIVE ── */
+    @media(max-width:1280px){
+      .nav-btn{padding:0 0.7rem;font-size:0.9rem;}
+      .home-right{padding-right:2rem;}
     }
-""", "", 1)
+    @media(max-width:1024px){
+      .topbar-nav{display:none;}
+      .ham-btn{display:flex;align-items:center;justify-content:center;}
+    }
+    @media(max-width:960px){
+      html,body{overflow:auto;border-top:0;}
+      .h-scroll{flex-direction:column;overflow-x:hidden;overflow-y:auto;height:auto;}
+      .panel{min-width:100vw;height:auto;min-height:auto;scroll-snap-align:none;}
+      #panel-home{flex-direction:column;height:auto;padding-top:59px;}
+      #panel-home{gap:0;align-items:stretch;}
+      .home-left{padding:1.8rem 1.4rem 1.5rem;justify-content:flex-start;}
+      .hero-name{white-space:normal;font-size:clamp(2.2rem,7vw,3.4rem);}
+      .home-right{flex:0 0 auto;width:100%;padding:0 1.4rem 2rem;justify-content:flex-start;}
+      .profile-card{max-width:340px;width:100%;}
+      .card-avatar{width:145px;height:145px;}
+      .research-grid{grid-template-columns:1fr 1fr;}
+      .skills-grid,.act-layout{grid-template-columns:1fr;}
+      .contact-wrap{grid-template-columns:1fr;gap:1.6rem;}
+      .panel-inner{padding:3.8rem 1.4rem 2rem;}
+      .arrow{display:none;}.nav-dots{display:none;}
+    }
+    @media(max-width:600px){
+      .research-grid{grid-template-columns:1fr;}
+      .home-left{padding:1.2rem 1rem 1.2rem;}
+      .hero-name{font-size:clamp(2rem,9vw,2.8rem);}
+      .topbar{padding:0 1rem;}
+    }
+  
+    /* ── HOMEPAGE: BALANCED ACADEMIC LAYOUT ── */
+    @media (min-width: 961px) {
+      #panel-home {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(2rem, 3.5vw, 4rem);
+        padding: 5.1rem clamp(2.5rem, 4.2vw, 5rem) 2.6rem;
+      }
+      #panel-home .home-left {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: none;
+        padding: 1.2rem 0;
+        overflow: visible;
+      }
+      #panel-home .hero-name {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: baseline;
+        gap: 0.22em;
+        white-space: nowrap;
+        font-size: clamp(2.9rem, 4.05vw, 4.65rem);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        margin-bottom: 0.65rem;
+      }
+      #panel-home .fn,
+      #panel-home .ln {
+        display: inline;
+        font-size: inherit;
+      }
+      #panel-home .hero-role {
+        font-size: clamp(1.08rem, 1.35vw, 1.32rem);
+        margin-bottom: 0.3rem;
+      }
+      #panel-home .hero-dept {
+        font-size: 0.9rem;
+        margin-bottom: 1.15rem;
+      }
+      #panel-home .rule {
+        margin-bottom: 0.9rem;
+      }
+      #panel-home .hero-bio {
+        max-width: 850px;
+        font-size: 0.98rem;
+        line-height: 1.8;
+        margin-bottom: 1.25rem;
+      }
+      #panel-home .research-highlights {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        max-width: 1060px;
+        margin: 0 0 1.35rem;
+      }
+      #panel-home .highlight-card {
+        min-height: 92px;
+        padding: 0.8rem 1rem;
+        background: rgba(255,255,255,0.72);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--teal);
+      }
+      #panel-home .highlight-label {
+        display: block;
+        margin-bottom: 0.22rem;
+        color: var(--teal);
+        font-family: 'DM Mono', monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      #panel-home .highlight-text {
+        display: block;
+        color: var(--ink2);
+        font-size: 0.79rem;
+        line-height: 1.5;
+        font-weight: 500;
+      }
+      #panel-home .cta-row {
+        margin-bottom: 0.75rem;
+      }
+      #panel-home .home-right {
+        flex: 0 0 310px;
+        width: 310px;
+        padding: 0;
+        justify-content: center;
+      }
+      #panel-home .profile-card {
+        width: 300px;
+        max-height: calc(100vh - 105px);
+      }
+      #panel-home .card-avatar {
+        width: 158px;
+        height: 158px;
+      }
+    }
 
-# Replace Contact markup only. Keep the Jekyll data bindings and overall page structure.
-start = html.index('      <div class="contact-wrap">', html.index('<!-- CONTACT -->'))
-end = html.index('      <footer class="site-footer">', start)
+    @media (min-width: 961px) and (max-width: 1250px) {
+      #panel-home {
+        gap: 1.8rem;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+      }
+      #panel-home .hero-name {
+        font-size: clamp(2.5rem, 3.55vw, 3.5rem);
+      }
+      #panel-home .home-right {
+        flex-basis: 275px;
+        width: 275px;
+      }
+      #panel-home .profile-card {
+        width: 270px;
+      }
+      #panel-home .research-highlights {
+        gap: 0.5rem;
+      }
+      #panel-home .highlight-card {
+        padding: 0.7rem 0.75rem;
+      }
+    }
 
-new_contact = """      <div class="contact-wrap">
+    @media (max-width: 960px) {
+      #panel-home .home-left {
+        max-width: 820px;
+        padding: 2rem 1.5rem 1.5rem;
+      }
+      #panel-home .hero-name {
+        display: block;
+        white-space: normal;
+        line-height: 1.02;
+        font-size: clamp(2.35rem, 6.5vw, 3.5rem);
+      }
+      #panel-home .fn,
+      #panel-home .ln {
+        display: inline;
+        font-size: inherit;
+      }
+      #panel-home .hero-bio {
+        max-width: 720px;
+        line-height: 1.8;
+      }
+      #panel-home .research-highlights {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+        margin: 0 0 1.2rem;
+      }
+      #panel-home .highlight-card {
+        padding: 0.7rem;
+        background: rgba(255,255,255,0.72);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--teal);
+      }
+      #panel-home .highlight-label {
+        display: block;
+        color: var(--teal);
+        font-family: 'DM Mono', monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0.2rem;
+      }
+      #panel-home .highlight-text {
+        display: block;
+        color: var(--ink2);
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+      #panel-home .home-right {
+        padding: 0 1.5rem 2.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #panel-home .home-left {
+        padding: 1.5rem 1rem 1.2rem;
+      }
+      #panel-home .research-highlights {
+        grid-template-columns: 1fr;
+      }
+      #panel-home .hero-name {
+        font-size: clamp(2.05rem, 9vw, 2.8rem);
+      }
+    }
+
+  
+
+    /* ── ACADEMIC PROFILE LAYOUT ── */
+    #panel-home {
+      display: grid !important;
+      grid-template-columns: 285px minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.2rem, 2.1vw, 2rem);
+      padding: 5.4rem clamp(1.5rem, 3.2vw, 3.6rem) 2rem;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      background: var(--bg);
+    }
+    #panel-home .home-sidebar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      align-self: start;
+    }
+    #panel-home .profile-card {
+      width: 100%;
+      max-height: none;
+      box-shadow: 0 8px 26px rgba(17, 35, 62, 0.12);
+    }
+    #panel-home .card-photo-wrap { padding: 1.35rem 1.2rem 1rem; }
+    #panel-home .card-avatar { width: 148px; height: 148px; }
+    #panel-home .card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      image-rendering: auto;
+    }
+    #panel-home .card-name { font-size: 1.18rem; line-height: 1.25; }
+    #panel-home .card-role { line-height: 1.45; }
+    #panel-home .card-body { padding: 0.35rem 1.05rem; }
+    #panel-home .card-row { padding: 0.65rem 0; }
+    #panel-home .card-socials { padding: 0.75rem 0.9rem; gap: 0.35rem; }
+    #panel-home .card-soc { font-size: 0.64rem; }
+    #panel-home .sidebar-cv {
+      display: block;
+      padding: 0.7rem 0.9rem;
+      background: var(--card);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    #panel-home .sidebar-cv:hover { background: var(--navy); color: #fff; }
+    #panel-home .home-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0;
+    }
+    #panel-home .home-content-card {
+      min-width: 0;
+      padding: clamp(1.1rem, 1.7vw, 1.7rem) clamp(1.2rem, 2vw, 2rem);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: 0 3px 14px rgba(25, 43, 68, 0.045);
+    }
+    #panel-home .home-section-label {
+      color: var(--teal);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.35rem;
+    }
+    #panel-home .home-heading {
+      color: var(--navy);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+    #panel-home .hero-role {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 1.2vw, 1.2rem);
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.1rem;
+    }
+    #panel-home .hero-dept {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+    #panel-home .bio-label {
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 0.1rem 0 0.35rem;
+    }
+    #panel-home .hero-bio {
+      color: var(--body);
+      font-size: clamp(0.88rem, 0.94vw, 0.98rem);
+      line-height: 1.75;
+      max-width: none;
+      margin: 0;
+    }
+    #panel-home .title-rule { margin: 0.6rem 0 0.8rem; }
+    #panel-home .home-card-heading {
+      color: var(--navy);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 0.7rem;
+    }
+    #panel-home .interest-tags { display: flex; flex-wrap: wrap; gap: 0.48rem; }
+    #panel-home .interest-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: var(--navy-l);
+      border: 1px solid #dce4ef;
+      color: var(--navy);
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+    #panel-home .home-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    #panel-home .home-info-card p {
+      color: var(--body);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+    #panel-home .home-cta-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    #panel-home .home-cta-row .btn { min-height: 42px; }
+    #panel-research .expertise-divider { margin-top: 2rem; }
+    #panel-research .expertise-divider .title-rule { margin-top: 0.6rem; }
+    #panel-research .skills-grid { margin-top: 0.9rem; }
+    #panel-research .panel-inner { overflow-y: auto; }
+
+    @media (min-width: 961px) and (max-width: 1250px) {
+      #panel-home { grid-template-columns: 250px minmax(0,1fr); padding-left: 1.5rem; padding-right: 1.5rem; gap: 1.2rem; }
+      #panel-home .card-avatar { width: 132px; height: 132px; }
+      #panel-home .home-content-card { padding: 1.05rem 1.25rem; }
+      #panel-home .home-info-grid { gap: 0.7rem; }
+    }
+    @media (max-width: 960px) {
+      #panel-home {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        min-height: 100vh;
+        height: auto;
+        padding: 5rem 1.2rem 2rem;
+        overflow: visible !important;
+      }
+      #panel-home .home-sidebar { max-width: 360px; width: 100%; }
+      #panel-home .home-main { width: 100%; }
+      #panel-home .home-info-grid { grid-template-columns: 1fr 1fr; }
+      #panel-home .home-content-card { padding: 1.1rem 1.2rem; }
+      #panel-research .panel-inner { overflow: visible; }
+    }
+    @media (max-width: 620px) {
+      #panel-home { padding: 4.5rem 0.85rem 1.5rem; }
+      #panel-home .home-sidebar { max-width: none; }
+      #panel-home .home-info-grid { grid-template-columns: 1fr; }
+      #panel-home .card-avatar { width: 136px; height: 136px; }
+      #panel-home .hero-bio { font-size: 0.88rem; line-height: 1.7; }
+      #panel-home .home-cta-row { display: grid; grid-template-columns: 1fr 1fr; }
+      #panel-home .home-cta-row .btn:first-child { grid-column: 1 / -1; }
+    }
+
+  
+    /* ── FINAL POLISH: rounded surfaces and independent research scrolling ── */
+    #panel-home .profile-card,
+    #panel-home .home-content-card,
+    #panel-home .sidebar-cv {
+      border-radius: 12px;
+    }
+    #panel-home .profile-card {
+      overflow: hidden;
+    }
+    #panel-home .card-photo-wrap {
+      border-radius: 12px 12px 0 0;
+    }
+    #panel-home .home-content-card {
+      overflow: hidden;
+    }
+
+    /* Keep the portrait only in the left profile sidebar. */
+    #panel-home .home-main .card-avatar,
+    #panel-home .home-main img {
+      display: none;
+    }
+    #panel-home .home-sidebar .card-avatar,
+    #panel-home .home-sidebar .card-avatar img {
+      display: block;
+    }
+
+    /* Research page: let the full content scroll as one column.
+       Hide the old floating section label, which otherwise overlays the title. */
+    #panel-research {
+      overflow: hidden;
+    }
+    #panel-research > .sec-label {
+      display: none;
+    }
+    #panel-research .panel-inner {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 5.1rem clamp(1.5rem, 4vw, 4.5rem) 5.5rem;
+      scroll-padding-top: 1.5rem;
+      overscroll-behavior: contain;
+    }
+    #panel-research .research-grid {
+      border-radius: 12px;
+      overflow: hidden;
+      gap: 1px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    #panel-research .rc {
+      min-width: 0;
+      min-height: 150px;
+      padding: clamp(1rem, 1.5vw, 1.45rem);
+      border-left: 0;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .rc-title {
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .rc-desc {
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .expertise-divider {
+      margin-top: 2.2rem;
+      padding-top: 0.25rem;
+    }
+    #panel-research .expertise-divider .sec-label {
+      position: static;
+      display: block;
+      margin-bottom: 0.55rem;
+      font-size: 0.62rem;
+    }
+    #panel-research .skills-grid {
+      border-radius: 12px;
+      overflow: hidden;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    #panel-research .skill-card {
+      min-width: 0;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+    }
+    #panel-research .skill-tags {
+      align-items: flex-start;
+    }
+    #panel-research .skill-tag {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+      border-radius: 5px;
+    }
+    #panel-research .title-rule {
+      margin-bottom: 1.35rem;
+    }
+
+    @media (max-width: 960px) {
+      #panel-research {
+        height: auto;
+        min-height: auto;
+        overflow: visible;
+      }
+      #panel-research .panel-inner {
+        height: auto;
+        overflow: visible;
+        padding: 4.8rem 1.2rem 2.5rem;
+      }
+      #panel-research .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #panel-research .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      #panel-research .panel-inner {
+        padding: 4.5rem 0.9rem 2rem;
+      }
+      #panel-research .research-grid {
+        grid-template-columns: 1fr;
+      }
+      #panel-research .rc {
+        min-height: auto;
+        padding: 1rem 1.1rem;
+      }
+    }
+
+
+    /* ── SCROLLING AND HEADER CLEAN-UP ── */
+
+    /* Remove the small floating category labels above every page title.
+       The main page headings already identify each section. */
+    .panel > .sec-label {
+      display: none !important;
+    }
+    #panel-research .expertise-divider > .sec-label {
+      display: none !important;
+    }
+
+    /* Desktop: the research panel is a fixed-height flex column.
+       Give its inner content a definite scrollable flex area. */
+    @media (min-width: 961px) {
+      #panel-research {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100vh !important;
+        min-height: 100vh !important;
+        overflow: hidden !important;
+      }
+      #panel-research > .panel-inner {
+        display: flex !important;
+        flex: 1 1 0 !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-top: 5.1rem !important;
+        padding-bottom: 6rem !important;
+      }
+      #panel-research > .panel-inner::-webkit-scrollbar {
+        width: 5px;
+      }
+      #panel-research > .panel-inner::-webkit-scrollbar-thumb {
+        background: var(--teal);
+        border-radius: 5px;
+      }
+      #panel-research .research-grid,
+      #panel-research .skills-grid {
+        flex: 0 0 auto;
+        overflow: visible;
+      }
+      #panel-research .rc,
+      #panel-research .skill-card {
+        height: auto;
+        min-height: 150px;
+      }
+    }
+
+    /* Smaller screens: allow the page itself to grow vertically. */
+    @media (max-width: 960px) {
+      .h-scroll {
+        height: 100dvh;
+        overflow-x: auto;
+        overflow-y: auto !important;
+        align-items: flex-start;
+      }
+      #panel-research {
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow: visible !important;
+      }
+      #panel-research > .panel-inner {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-bottom: 5rem !important;
+      }
+      #panel-research .research-grid,
+      #panel-research .skills-grid {
+        overflow: visible;
+      }
+    }
+
+
+    /* Academic identity and research visual refinement */
+    #panel-home .hero-role {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:baseline;
+      gap:0.12rem;
+      font-size:clamp(1.02rem,1.22vw,1.22rem);
+      line-height:1.45;
+    }
+    #panel-home .hero-designation { color:var(--navy); font-style:normal; font-weight:600; }
+    #panel-home .hero-group { color:var(--muted); font-style:italic; }
+    #panel-home .bio-card .home-section-label,
+    #panel-home .home-content-card .home-section-label {
+      font-size:0.68rem;
+      letter-spacing:0.17em;
+      font-weight:700;
+      margin-bottom:0.5rem;
+    }
+    #panel-home .home-card-heading {
+      font-size:clamp(1.45rem,1.7vw,1.7rem);
+      line-height:1.18;
+      letter-spacing:0.005em;
+      margin-bottom:0.85rem;
+    }
+    #panel-home .home-info-card p {
+      font-size:0.91rem;
+      line-height:1.8;
+      color:var(--body);
+    }
+    #panel-research .panel-title,
+    #panel-research .expertise-divider h2 {
+      font-family:'Cormorant Garamond',Georgia,serif;
+      font-weight:600;
+      letter-spacing:-0.015em;
+    }
+    #panel-research .rc-icon {
+      color:var(--teal);
+      width:2.1rem;
+      height:2.1rem;
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      margin-bottom:0.85rem;
+    }
+    #panel-research .rc-icon svg {
+      width:2rem;
+      height:2rem;
+      display:block;
+      fill:none;
+      stroke:currentColor;
+      stroke-width:1.65;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    #panel-research .rc-title {
+      font-size:1.22rem;
+      font-weight:600;
+      line-height:1.28;
+      margin-bottom:0.5rem;
+    }
+    #panel-research .rc-desc {
+      font-size:0.88rem;
+      line-height:1.72;
+    }
+    #panel-publications .pub-title {
+      font-family:'Cormorant Garamond',Georgia,serif;
+      font-size:clamp(1.18rem,1.45vw,1.38rem);
+      font-weight:600;
+      line-height:1.38;
+      margin-bottom:0.55rem;
+    }
+    #panel-publications .pub-top {
+      margin-bottom:0.65rem;
+    }
+    #panel-publications .pub-yr {
+      font-size:1.05rem;
+    }
+    #panel-publications .pub-badge {
+      border-radius:3px;
+      font-size:0.64rem;
+      font-weight:600;
+      letter-spacing:0.02em;
+    }
+    @media (max-width:700px) {
+      #panel-home .hero-role { display:block; }
+      #panel-home .hero-separator { display:none; }
+    }
+
+
+    /* Consistent academic identity and footer across all sections */
+    .logo-badge {
+      width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;
+      border-radius:6px;background:#18304F;color:#fff;border:1px solid rgba(20,32,48,.22);
+      font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:700;
+      letter-spacing:-.04em;box-shadow:inset 0 -3px 0 #14705B;
+    }
+    .logo-name {font-size:1.06rem;letter-spacing:.005em;}
+    .logo-sub {font-size:.62rem;letter-spacing:.01em;}
+    #panel-home .home-section-label {display:none !important;}
+    #panel-home .home-heading {margin-bottom:.55rem;}
+    #panel-home .hero-role {margin-top:.1rem;}
+    #panel-home .title-rule {margin:.65rem 0 .85rem;}
+    #panel-home .hero-bio {margin-top:.1rem;}
+
+    #panel-education .tl-role {
+      font-family:'Cormorant Garamond',Georgia,serif;font-size:1.32rem;font-weight:600;
+      line-height:1.25;color:var(--ink);margin-bottom:.18rem;
+    }
+    #panel-education .tl-year {
+      display:inline-block;font-family:'DM Sans',sans-serif;font-size:.75rem;
+      font-weight:600;letter-spacing:.025em;color:var(--teal);margin-bottom:.45rem;
+    }
+    #panel-activities .award-title,#panel-activities .teach-course {font-size:1.12rem;line-height:1.3;}
+    #panel-activities .award-year,#panel-activities .teach-meta {
+      display:block;font-family:'DM Sans',sans-serif;font-size:.72rem;font-style:normal;
+      font-weight:600;letter-spacing:.015em;color:var(--teal);margin:.2rem 0 .35rem;
+    }
+    #panel-activities .conf-item {flex-wrap:wrap;}
+    #panel-activities .conf-name {flex-basis:100%;order:0;font-weight:500;}
+    #panel-activities .conf-year {order:1;font-size:.76rem;font-family:'DM Sans',sans-serif;font-style:normal;}
+    #panel-activities .conf-badge {order:2;}
+
+    .site-footer {
+      width:100%;margin-top:auto;padding:1.15rem 0 .15rem;
+      border-top:1px solid rgba(25,43,65,.24);
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:.8rem 1.2rem;background:transparent;
+    }
+    .footer-brand {display:flex;align-items:center;gap:.7rem;min-width:0;}
+    .footer-mark {
+      width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;
+      border-radius:5px;background:#18304F;color:#fff;border:1px solid rgba(20,32,48,.25);
+      box-shadow:inset 0 -3px 0 #14705B;
+      font:700 1.05rem 'Cormorant Garamond',Georgia,serif;letter-spacing:-.04em;
+    }
+    .footer-name {
+      font-family:'Cormorant Garamond',Georgia,serif;color:var(--navy);
+      font-size:1.02rem;font-weight:600;line-height:1.2;
+    }
+    .footer-affiliation {color:var(--muted);font-size:.68rem;line-height:1.45;margin-top:.12rem;}
+    .footer-copy {color:var(--muted);font-size:.68rem;line-height:1.5;}
+    #panel-home .site-footer {margin-top:1.5rem;}
+    #panel-home .home-main {padding-bottom:1.2rem;}
+    @media (max-width:960px) {
+      .site-footer {margin-top:1.8rem;padding:1rem 0 .4rem;align-items:flex-start;}
+      #panel-home .site-footer {margin-top:1.5rem;}
+    }
+
+    
+
+    /* ── PROFILE SIDEBAR READABILITY ── */
+    #panel-home .cr-lbl {
+      font-size: 0.68rem;
+      line-height: 1.35;
+      color: rgba(255,255,255,0.58);
+    }
+    #panel-home .cr-val {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    #panel-home .card-soc {
+      font-size: 0.68rem;
+      padding: 0.24rem 0.58rem;
+    }
+    #panel-home .card-pre,
+    #panel-home .card-role {
+      font-size: 0.7rem;
+    }
+
+    /* ── COLOUR-CODED RESEARCH THEME ICONS ── */
+    #panel-research .rc-icon {
+      width: 2.65rem;
+      height: 2.65rem;
+      padding: 0.35rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: #eaf1f8;
+      color: #285b86;
+      margin-bottom: 0.9rem;
+    }
+    #panel-research .rc:nth-child(2) .rc-icon {
+      background: #e8f3ef;
+      color: #24745a;
+    }
+    #panel-research .rc:nth-child(3) .rc-icon {
+      background: #f8eee5;
+      color: #ad6630;
+    }
+    #panel-research .rc:nth-child(4) .rc-icon {
+      background: #f1ecf8;
+      color: #7656a5;
+    }
+    #panel-research .rc:nth-child(5) .rc-icon {
+      background: #eaf2f5;
+      color: #34788a;
+    }
+    #panel-research .rc:nth-child(6) .rc-icon {
+      background: #f7edf0;
+      color: #a34d68;
+    }
+    #panel-research .rc-icon svg {
+      width: 2rem;
+      height: 2rem;
+      stroke: currentColor;
+      stroke-width: 1.8;
+    }
+
+    /* ── COPYRIGHT-ONLY FOOTERS ── */
+    .site-footer {
+      justify-content: flex-end;
+      min-height: 2.8rem;
+      padding-top: 0.8rem;
+    }
+    .footer-copy {
+      margin-left: auto;
+      text-align: right;
+      font-size: 0.72rem;
+    }
+    #panel-home .site-footer {
+      margin-top: 1.1rem;
+    }
+    @media (max-width: 960px) {
+      .site-footer {
+        justify-content: center;
+        min-height: 2.5rem;
+      }
+      .footer-copy {
+        width: 100%;
+        text-align: center;
+        margin-left: 0;
+      }
+    }
+
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="#" class="logo" onclick="goTo(0)">
+    <span class="logo-badge" aria-label="KP initials">KP</span>
+    <div>
+      <div class="logo-name">Karmugilan Panchamoorthy</div>
+      <div class="logo-sub">IPDF · Structural Steel Research Group, IIT Hyderabad</div>
+    </div>
+  </a>
+  <div class="topbar-nav">
+    <button class="nav-btn active" onclick="goTo(0)">Home</button>
+    <button class="nav-btn" onclick="goTo(1)">Research &amp; Expertise</button>
+    <button class="nav-btn" onclick="goTo(2)">Publications</button>
+    <button class="nav-btn" onclick="goTo(3)">Education</button>
+    <button class="nav-btn" onclick="goTo(4)">Activities</button>
+    <button class="nav-btn" onclick="goTo(5)">Contact</button>
+  </div>
+  <button class="ham-btn" onclick="toggleMenu()" id="hamBtn">☰</button>
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-btn" onclick="goTo(0);closeMenu()">Home</button>
+  <button class="nav-btn" onclick="goTo(1);closeMenu()">Research &amp; Expertise</button>
+  <button class="nav-btn" onclick="goTo(2);closeMenu()">Publications</button>
+  <button class="nav-btn" onclick="goTo(3);closeMenu()">Education</button>
+  <button class="nav-btn" onclick="goTo(4);closeMenu()">Activities</button>
+  <button class="nav-btn" onclick="goTo(5);closeMenu()">Contact</button>
+</div>
+
+<button class="arrow left hidden" id="arrowLeft" onclick="navigate(-1)">&#8249;</button>
+<button class="arrow right" id="arrowRight" onclick="navigate(1)">&#8250;</button>
+
+<div class="nav-dots">
+  <button class="dot active" onclick="goTo(0)"></button>
+  <button class="dot" onclick="goTo(1)"></button>
+  <button class="dot" onclick="goTo(2)"></button>
+  <button class="dot" onclick="goTo(3)"></button>
+  <button class="dot" onclick="goTo(4)"></button>
+  <button class="dot" onclick="goTo(5)"></button>
+</div>
+
+<div class="h-scroll" id="hscroll">
+
+  <!-- HOME -->
+  <div class="panel" id="panel-home">
+    <aside class="home-sidebar" aria-label="Academic profile">
+      <div class="profile-card">
+        <div class="card-photo-wrap">
+          <div class="card-avatar">
+            {% if site.author.photo %}<img src="{{ site.author.photo }}" alt="{{ site.author.name }}" onerror="this.parentElement.innerHTML='<div class=\'card-avatar-ph\'>KP</div>'">
+            {% else %}<div class="card-avatar-ph">KP</div>{% endif %}
+          </div>
+          <div class="card-pre">Institute Postdoctoral Fellow (IPDF)</div>
+          <div class="card-name">{{ site.author.name }}</div>
+          <div class="card-role">{{ site.author.department }}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-row"><span class="cr-icon">🏛</span><div><div class="cr-lbl">Institution</div><div class="cr-val">{{ site.author.institution }}</div></div></div>
+          <div class="card-row"><span class="cr-icon">📍</span><div><div class="cr-lbl">Location</div><div class="cr-val">{{ site.author.location }}</div></div></div>
+          {% if site.author.orcid %}<div class="card-row"><span class="cr-icon">🆔</span><div><div class="cr-lbl">ORCID</div><div class="cr-val"><a href="https://orcid.org/{{ site.author.orcid }}" target="_blank">{{ site.author.orcid }}</a></div></div></div>{% endif %}
+          {% if site.author.scopus %}<div class="card-row"><span class="cr-icon">📊</span><div><div class="cr-lbl">Scopus ID</div><div class="cr-val"><a href="https://www.scopus.com/authid/detail.uri?authorId={{ site.author.scopus }}" target="_blank">{{ site.author.scopus }}</a></div></div></div>{% endif %}
+          <div class="card-row"><span class="cr-icon">✉️</span><div><div class="cr-lbl">Email</div><div class="cr-val"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></div></div></div>
+        </div>
+        <div class="card-socials">
+          {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" class="card-soc" target="_blank">Google Scholar</a>{% endif %}
+          {% if site.author.researchgate %}<a href="{{ site.author.researchgate }}" class="card-soc" target="_blank">ResearchGate</a>{% endif %}
+          {% if site.author.linkedin %}<a href="{{ site.author.linkedin }}" class="card-soc" target="_blank">LinkedIn</a>{% endif %}
+          {% if site.author.orcid %}<a href="https://orcid.org/{{ site.author.orcid }}" class="card-soc" target="_blank">ORCID</a>{% endif %}
+        </div>
+      </div>
+      <a href="{{ site.cv_file }}" class="sidebar-cv" target="_blank">Download Academic CV ↗</a>
+    </aside>
+
+    <main class="home-main">
+      <section class="home-content-card bio-card">
+        <h1 class="home-heading">Biography</h1>
+        <p class="hero-role"><span class="hero-designation">Institute Postdoctoral Fellow (IPDF)</span><span class="hero-separator"> · </span><span class="hero-group">Structural Steel Research Group (SSRG)</span></p>
+        <p class="hero-dept">{{ site.author.department }} &nbsp;·&nbsp; {{ site.author.institution }}</p>
+        <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
+        <p class="hero-bio">{{ site.author.bio }}</p>
+      </section>
+
+      <section class="home-content-card">
+        <div class="home-section-label">RESEARCH PROFILE</div>
+        <h2 class="home-card-heading">Research Interests</h2>
+        <div class="interest-tags">
+          <span class="interest-tag">Structural steel</span>
+          <span class="interest-tag">Seismic engineering</span>
+          <span class="interest-tag">Steel connections</span>
+          <span class="interest-tag">Structural stability</span>
+          <span class="interest-tag">Lateral load-resisting systems</span>
+          <span class="interest-tag">Seismic performance assessment</span>
+        </div>
+      </section>
+
+      <div class="home-info-grid">
+        <section class="home-content-card home-info-card">
+          <h2 class="home-card-heading">Methods and tools</h2>
+          <p>Experimental structural mechanics · Nonlinear finite-element modelling · Analytical methods · Full-field measurement and 3D-DIC</p>
+        </section>
+        <section class="home-content-card home-info-card">
+          <h2 class="home-card-heading">Long-term direction</h2>
+          <p>Resilient steel systems · Mechanics-based assessment and design · Improved seismic performance · Low-damage structural solutions</p>
+        </section>
+      </div>
+
+      <div class="home-cta-row">
+        <button class="btn btn-navy" onclick="goTo(2)">View Publications</button>
+        <a href="{{ site.cv_file }}" class="btn btn-outline" target="_blank">Download CV</a>
+        <button class="btn btn-outline" onclick="goTo(5)">Contact</button>
+      <footer class="site-footer">
+        <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- RESEARCH -->
+  <div class="panel" id="panel-research">
+    <div class="sec-label">Research</div>
+    <div class="panel-inner">
+      <h2 class="panel-title">Research Themes</h2>
+      <p class="panel-sub">Structural Steel · Seismic Engineering · Experimental &amp; Computational Mechanics</p>
+      <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
+      <div class="research-grid">
+        {% for item in site.data.research %}
+        <div class="rc">
+          <span class="rc-icon" aria-hidden="true">
+          {% case item.icon %}
+          {% when "seismic" %}
+          <svg viewBox="0 0 48 48"><path d="M7 39V9M41 39V9M7 13H41M7 39H41M14 39V19M34 39V19M14 19L34 39M34 19L14 39"/><path d="M3 25H10L14 17L19 32L24 21L28 27L32 25H45"/></svg>
+          {% when "frame" %}
+          <svg viewBox="0 0 48 48"><path d="M9 41V8H39V41M5 41H43M9 13H39M9 41L39 13M39 41L9 13M16 8V41M32 8V41"/></svg>
+          {% when "connection" %}
+          <svg viewBox="0 0 48 48"><path d="M5 15H43V33H5Z M18 15V33M30 15V33"/><circle cx="11" cy="21" r="2.2"/><circle cx="11" cy="27" r="2.2"/><circle cx="37" cy="21" r="2.2"/><circle cx="37" cy="27" r="2.2"/><path d="M18 24H30"/></svg>
+          {% when "stability" %}
+          <svg viewBox="0 0 48 48"><path d="M9 8V40M39 8V40M5 8H43M5 40H43"/><path d="M24 8C12 16 12 32 24 40"/><path d="M24 8C36 16 36 32 24 40"/><path d="M18 24H30"/></svg>
+          {% when "experimental" %}
+          <svg viewBox="0 0 48 48"><path d="M10 7H38M14 7V14M34 7V14M14 14H34V20H14Z M20 20V35M28 20V35M16 35H32M10 41H38"/><path d="M24 14V30M20 26L24 30L28 26"/></svg>
+          {% when "computational" %}
+          <svg viewBox="0 0 48 48"><path d="M7 8L24 5L41 8V39L24 43L7 39Z"/><path d="M7 8L24 20L41 8M7 23L24 35L41 23M24 5V43M15.5 11.5V41M32.5 11.5V41M7 23L41 23M7 39L24 20L41 39"/></svg>
+          {% endcase %}
+        </span>
+          <div class="rc-title">{{ item.title }}</div>
+          <div class="rc-desc">{{ item.desc }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="expertise-divider">
+        <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
+        <div class="sec-label">Technical Expertise</div>
+        <h2 class="panel-title">Methods, Tools &amp; Technical Capabilities</h2>
+        <p class="panel-sub">Experimental · Computational · Analytical · Programming · Design standards</p>
+      </div>
+      <div class="skills-grid">
+        {% for group in site.data.skills %}
+        <div class="skill-card">
+          <div class="skill-head"><span class="sh-icon">{{ group.icon }}</span><span>{{ group.group }}</span></div>
+          <div class="skill-tags">{% for tag in group.tags %}<span class="skill-tag">{{ tag }}</span>{% endfor %}</div>
+        </div>{% endfor %}
+      </div>
+            <footer class="site-footer">
+        <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- PUBLICATIONS -->
+  <div class="panel" id="panel-publications">
+    <div class="sec-label">Publications</div>
+    <div class="panel-inner">
+      <h2 class="panel-title">Research Publications</h2>
+      <p class="panel-sub">Peer-reviewed journals and conference proceedings</p>
+      <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
+      <div class="pub-tabs">
+        <button class="pub-tab active" onclick="switchTab('journals',this)">Journal Articles &nbsp;({{ site.data.publications.journals.size }})</button>
+        <button class="pub-tab" onclick="switchTab('conferences',this)">Conference Proceedings &nbsp;({{ site.data.publications.conferences.size }})</button>
+      </div>
+      <div class="pub-section active" id="tab-journals">
+        {% for pub in site.data.publications.journals %}
+        <div class="pub-card">
+          <div class="pub-title">{{ pub.title }}</div>
+          <div class="pub-top"><span class="pub-yr">{{ pub.year }}</span><span class="pub-badge">{{ pub.badge }}</span><span class="pub-v">{{ pub.venue }}</span></div>
+          <div class="pub-authors">{{ pub.authors }}</div>
+          {% if pub.details %}<div class="pub-details">{{ pub.details }}</div>{% endif %}
+          <div class="pub-links">{% if pub.doi_url %}<a href="{{ pub.doi_url }}" class="pub-link" target="_blank">DOI ↗</a><a href="{{ pub.doi_url }}" class="pub-link" target="_blank">Full Paper ↗</a>{% endif %}</div>
+        </div>{% endfor %}
+      </div>
+      <div class="pub-section" id="tab-conferences">
+        {% for pub in site.data.publications.conferences %}
+        <div class="pub-card">
+          <div class="pub-title">{{ pub.title }}</div>
+          <div class="pub-top"><span class="pub-yr">{{ pub.year }}</span><span class="pub-badge">{{ pub.badge }}</span><span class="pub-v">{{ pub.venue }}</span></div>
+          <div class="pub-authors">{{ pub.authors }}</div>
+          {% if pub.details %}<div class="pub-details">{{ pub.details }}</div>{% endif %}
+          <div class="pub-links">{% if pub.doi_url %}<a href="{{ pub.doi_url }}" class="pub-link" target="_blank">DOI ↗</a>{% endif %}</div>
+        </div>{% endfor %}
+      </div>
+            <footer class="site-footer">
+        <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- EDUCATION — no CGPA box -->
+  <div class="panel" id="panel-education">
+    <div class="sec-label">Education</div>
+    <div class="panel-inner">
+      <h2 class="panel-title">Education &amp; Research Appointments</h2>
+      <p class="panel-sub">Academic qualifications · Research appointments</p>
+      <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
+      <div class="timeline">
+        {% for edu in site.data.education %}
+        <div class="tl-item">
+          <div class="tl-dot {% if edu.current %}active{% endif %}"></div>
+          <div class="tl-role">{{ edu.role }}</div>
+          <div class="tl-year">{{ edu.year }}</div>
+          <div class="tl-place">{{ edu.place }}</div>
+          {% if edu.cgpa %}<div class="tl-cgpa">CGPA {{ edu.cgpa }}</div>{% endif %}
+          {% if edu.points %}<ul class="tl-pts">{% for p in edu.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+        </div>{% endfor %}
+      </div>
+            <footer class="site-footer">
+        <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES — significantly improved -->
+  <div class="panel" id="panel-activities">
+    <div class="sec-label">Activities</div>
+    <div class="panel-inner">
+      <h2 class="panel-title">Professional Activities</h2>
+      <p class="panel-sub">Awards · Teaching · Peer Reviewing · Memberships · Conferences</p>
+      <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
+      <div class="act-layout">
+        <!-- LEFT -->
+        <div class="act-col">
+          <div class="act-section-title">Awards &amp; Fellowships</div>
+          {% for a in site.data.awards %}
+          <div class="award-item">
+            <div class="award-title">{{ a.title }}</div>
+            <div class="award-year">{{ a.year }}</div>
+            <div class="award-body">{{ a.body }}</div>
+            <div class="award-desc">{{ a.desc }}</div>
+          </div>{% endfor %}
+
+          <div class="act-section-title" style="margin-top:1.5rem;">Teaching &amp; Mentoring</div>
+          {% for t in site.data.teaching.teaching %}{% unless t.semester == "Add semester here" %}
+          <div class="teach-item">
+            <div class="teach-course">{{ t.course }}</div>
+            <div class="teach-meta">{{ t.semester }} · {{ t.institute }}</div>
+            <div class="teach-role">{{ t.role }}</div>
+            <ul class="teach-duties">{% for d in t.duties %}<li>{{ d }}</li>{% endfor %}</ul>
+          </div>{% endunless %}{% endfor %}
+          {% for m in site.data.teaching.mentoring %}
+          <div class="teach-item">
+            <div class="teach-course">{{ m.role }}</div>
+            <div class="teach-meta">{{ m.year }}</div>
+            <div class="award-desc">{{ m.desc }}</div>
+          </div>{% endfor %}
+        </div>
+
+        <!-- RIGHT -->
+        <div class="act-col">
+          <div class="act-section-title">Peer Reviewing</div>
+          <ul class="review-list">
+            {% for v in site.data.professional.reviewing[0].venues %}<li>{{ v }}</li>{% endfor %}
+          </ul>
+
+          <div class="act-section-title" style="margin-top:1.5rem;">Professional Memberships</div>
+          <div class="mem-list">
+            {% for m in site.data.professional.memberships %}
+            <span class="mem-tag">{{ m.body }} &mdash; {{ m.level }} ({{ m.since }})</span>
+            {% endfor %}
+          </div>
+
+          <div class="act-section-title" style="margin-top:1.2rem;">Conferences &amp; Talks</div>
+          {% for c in site.data.professional.conferences_attended %}
+          <div class="conf-item">
+            <span class="conf-name">{{ c.name }}</span>
+            <span class="conf-year">{{ c.year }}</span>
+            <span class="conf-badge">{{ c.role }}</span>
+          </div>{% endfor %}
+        </div>
+      </div>
+            <footer class="site-footer">
+        <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="panel" id="panel-contact">
+    <div class="sec-label">Contact</div>
+    <div class="panel-inner">
+      <h2 class="panel-title">Get in Touch</h2>
+      <p class="panel-sub">Open to research collaborations and academic discussions</p>
+      <div class="title-rule"><div class="tr-line"></div><div class="tr-dot"></div></div>
+      <div class="contact-wrap">
         <div>
           <p class="contact-intro">
             I welcome academic discussions and research collaborations in structural steel engineering,
@@ -204,20 +1636,41 @@ new_contact = """      <div class="contact-wrap">
         </div>
       </div>
 
-"""
-html = html[:start] + new_contact + html[end:]
+      <footer class="site-footer">
+        <div class="footer-copy">© {{ site.time | date: "%Y" }} Karmugilan Panchamoorthy. All rights reserved.</div>
+      </footer>
+    </div>
+  </div>
 
-out = Path("/mnt/data/index_contact_updated.html")
-out.write_text(html, encoding="utf-8")
+</div>
 
-# Basic integrity checks
-checks = {
-    "all six navigation sections retained": all(f'id="panel-{x}"' in html for x in ["home","research","publications","education","activities","contact"]),
-    "publication count remains data-driven": "site.data.publications.journals.size" in html,
-    "contact section retained": '<!-- CONTACT -->' in html and 'Institutional Affiliation' in html,
-    "masked phone placeholder removed from contact markup": 'site.author.phone' not in html,
-    "Jekyll/Liquid author email binding retained": 'mailto:{{ site.author.email }}' in html,
+<script>
+const scroll=document.getElementById('hscroll'),
+dots=document.querySelectorAll('.dot'),
+navBtns=document.querySelectorAll('.topbar-nav .nav-btn'),
+arrowL=document.getElementById('arrowLeft'),
+arrowR=document.getElementById('arrowRight'),
+panels=document.querySelectorAll('.panel');
+let current=0;
+function goTo(i){current=i;scroll.scrollTo({left:i*window.innerWidth,behavior:'smooth'});updateUI();}
+function navigate(d){goTo(Math.max(0,Math.min(panels.length-1,current+d)));}
+function updateUI(){
+  dots.forEach((d,i)=>d.classList.toggle('active',i===current));
+  navBtns.forEach((b,i)=>b.classList.toggle('active',i===current));
+  arrowL.classList.toggle('hidden',current===0);
+  arrowR.classList.toggle('hidden',current===panels.length-1);
 }
-print(f"Created: {out}")
-for k, v in checks.items():
-    print(f"{'PASS' if v else 'FAIL'}: {k}")
+scroll.addEventListener('scroll',()=>{const i=Math.round(scroll.scrollLeft/window.innerWidth);if(i!==current){current=i;updateUI();}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')navigate(1);if(e.key==='ArrowLeft')navigate(-1);});
+function switchTab(tab,btn){
+  document.querySelectorAll('.pub-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.pub-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');btn.classList.add('active');
+}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.topbar')&&!e.target.closest('.mobile-menu'))closeMenu();});
+updateUI();
+</script>
+</body>
+</html>
